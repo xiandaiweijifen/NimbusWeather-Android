@@ -10,7 +10,7 @@ The code for CS427 Android app.
 | Xixiang Liu       | xixiang3      | Xixiang-Liu                 | Developer     |                                                                 |            
 | Aditya Kulkarni   | aak14         | AdIKuL12                    | Developer     |                                                                 |
 | Kristen Ferracuti | kf20          | klf170082                   | Developer     |                                                                 |
-|                   |               |                             |               |                                                                 |
+| Albert Men        | amen2         | amen2                       | TBD           |  2 yrs full stack - Python / C# / Typescript / SQL              |
 |                   |               |                             |               |                                                                 |
 |                   |               |                             |               |                                                                 |
 |                   |               |                             |               |                                                                 |
