@@ -19,10 +19,11 @@ The code for CS427 Android app.
 
 
 <b>Documentation</b>
-Meeting time: Every Thursday @ 7 PM CT.
-Meeting location (zoom link): https://illinois.zoom.us/j/86982930640?pwd=OafqnI5N9Rn5o1OkggafJv8oLK6xgu.1
-Meeting ID: 869 8293 0640
-Passcode: 019283
+Meeting time: Every Thursday @ 7 PM CT. </br>
+Meeting location (zoom link): https://illinois.zoom.us/j/86982930640?pwd=OafqnI5N9Rn5o1OkggafJv8oLK6xgu.1 </br>
+Meeting ID: 869 8293 0640 </br>
+Passcode: 019283 </br>
+</br>
 </br>
 [Weekly Meeting Notes / Submissions](https://docs.google.com/document/d/1hx6vREIYfd8AfskNZL2kQZae7CLZ2JaoHaQ8BddVEZE/edit?usp=sharing)
 
