@@ -5,16 +5,16 @@ The code for CS427 Android app.
 
 <b>Team # member information</b>
 <br/>
-| Name          | NetID         | GitHub ID   | Role          | Experience    |
-| ------------- | ------------- | ------------| ------------- | ------------- |
-|               |               |             |               |               |            
-|               |               |             |               |               |
-|               |               |             |               |               |
-|               |               |             |               |               |
-|               |               |             |               |               |
-|               |               |             |               |               |
-|               |               |             |               |               |
-|               |               |             |               |               |
+| Name              | NetID         | GitHub ID                   | Role          | Experience                                                      |
+| ----------------- | ------------- | ----------------------------| ------------- | ----------------------------------------------------------------|
+| Xixiang Liu       | xixiang3      | Xixiang-Liu                 | Developer     |                                                                 |            
+| Aditya Kulkarni   | aak14         | AdIKuL12                    | Developer     |                                                                 |
+| Kristen Ferracuti | kf20          | klf170082                   | Developer     |                                                                 |
+|                   |               |                             |               |                                                                 |
+|                   |               |                             |               |                                                                 |
+|                   |               |                             |               |                                                                 |
+|                   |               |                             |               |                                                                 |
+| Prabhat Singh     | pssingh2      | MrPrabhatShreeprakashSingh  | TBD           | Legacy IBM to Open Source Java: My experience spans both worlds |
 <br/>
 
 
