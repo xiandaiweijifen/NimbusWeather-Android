@@ -11,7 +11,7 @@ The code for CS427 Android app.
 | Aditya Kulkarni   | aak14         | AdIKuL12                    | Developer     |  Python, Golang and SQL                                         |
 | Kristen Ferracuti | kf20          | klf170082                   | Developer     |                                                                 |
 | Longsheng Yan     | lyan11        | xiandaiweijifen             | Developer     |                                                                 |
-| Albert Men        | amen2         | AM01928                     | Manager       |  2 yrs full stack - Python / C# / Typescript / SQL              |
+| Albert Men        | amen2         | AM019283                    | Manager       |  2 yrs full stack - Python / C# / Typescript / SQL              |
 | Anushka Shinde    | ashinde4      | ashinde6                    | TBD           |                                                                 |
 |                   |               |                             |               |                                                                 |
 | Prabhat Singh     | pssingh2      | MrPrabhatShreeprakashSingh  | TBD           | Legacy IBM to Open Source Java: My experience spans both worlds |
