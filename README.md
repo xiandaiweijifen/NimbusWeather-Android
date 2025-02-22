@@ -37,7 +37,7 @@ Meeting notes:
 Topics: Introductions!, Assign roles, Start on Milestone 1 / 2
 Notes: Everyone agreed on weekly meetings for now. @ Thursday 7 pm CT
 
-</br>
+<br/>
 | NetID          | Progress from last week         | Tasks for next week   |
 | ---------------| --------------------------------| ----------------------|
 | aak14          | -                               |  Update role / experience on Github if you haven't already. - Sat 8 PM CT, Read Milestone 2 specs - Thurs 7 PM CT |
@@ -48,7 +48,7 @@ Notes: Everyone agreed on weekly meetings for now. @ Thursday 7 pm CT
 | lyan11         | -                               |  Update role / experience on Github if you haven't already. - Sat 8 PM CT, Read Milestone 2 specs - Thurs 7 PM CT |
 | pssingh2       | -                               |  Update role / experience on Github if you haven't already. - Sat 8 PM CT, Read Milestone 2 specs - Thurs 7 PM CT, Add screenshots of successful installations to submission report. - Sat 8 PM CT                     |
 | xixiang3       | -                               |  Update role / experience on Github if you haven't already. - Sat 8 PM CT, Read Milestone 2 specs - Thurs 7 PM CT |
-</br>
+<br/>
 
 
 <b>Project Week 2</b>
