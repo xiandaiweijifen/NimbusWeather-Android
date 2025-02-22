@@ -14,7 +14,7 @@ The code for CS427 Android app.
 | Albert Men        | amen2         | AM019283                    | Manager       |  2 yrs full stack - Python / C# / Typescript / SQL              |
 | Anushka Shinde    | ashinde4      | ashinde6                    | TBD           |                                                                 |
 |                   |               |                             |               |                                                                 |
-| Prabhat Singh     | pssingh2      | MrPrabhatShreeprakashSingh  | TBD           | Legacy IBM to Open Source Java: My experience spans both worlds |
+| Prabhat Singh     | pssingh2      | MrPrabhatShreeprakashSingh  | Tech Lead     | Legacy IBM to Open Source Java: My experience spans both worlds |
 <br/>
 
 
