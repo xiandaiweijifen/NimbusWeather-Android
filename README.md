@@ -18,12 +18,244 @@ The code for CS427 Android app.
 <br/>
 
 
-<b>Documentation</b>
-Meeting time: Every Thursday @ 7 PM CT. </br>
+<b>Weekly Progress Reports</b>
+</br> 
+</br>
+Meeting time: Every Thursday @ 7 PM CT
+</br> 
 Meeting location (zoom link): https://illinois.zoom.us/j/86982930640?pwd=OafqnI5N9Rn5o1OkggafJv8oLK6xgu.1 </br>
 Meeting ID: 869 8293 0640 </br>
 Passcode: 019283 </br>
-</br>
+</br> 
 </br>
 [Weekly Meeting Notes / Submissions](https://docs.google.com/document/d/1hx6vREIYfd8AfskNZL2kQZae7CLZ2JaoHaQ8BddVEZE/edit?usp=sharing)
+<b>Project Week 1</b>
+</br>
+Members present: aak14, amen2, ashinde4, cw91, kf20, lyan11, pssingh2, xixiang3
+</br>
+Meeting notes: 
+Topics: Introductions!, Assign roles, Start on Milestone 1 / 2
+Notes: Everyone agreed on weekly meetings for now. @ Thursday 7 pm CT
+
+</br>
+| NetID          | Progress from last week         | Tasks for next week   |
+| ---------------| --------------------------------| ----------------------|
+| aak14          | -                               |  Update role / experience on Github if you haven't already. - Sat 8 PM CT, Read Milestone 2 specs - Thurs 7 PM CT |
+| amen2          | -                               |  Update role / experience on Github if you haven't already. - Sat 8 PM CT, Read Milestone 2 specs - Thurs 7 PM CT, Create meetings doc + add zoom link in Github                     |
+| ashinde4       | -                               |  Update role / experience on Github if you haven't already. - Sat 8 PM CT, Read Milestone 2 specs - Thurs 7 PM CT |
+| cw91           | -                               |  Update role / experience on Github if you haven't already. - Sat 8 PM CT, Read Milestone 2 specs - Thurs 7 PM CT |
+| kf20           | -                               |  Update role / experience on Github if you haven't already. - Sat 8 PM CT, Read Milestone 2 specs - Thurs 7 PM CT |
+| lyan11         | -                               |  Update role / experience on Github if you haven't already. - Sat 8 PM CT, Read Milestone 2 specs - Thurs 7 PM CT |
+| pssingh2       | -                               |  Update role / experience on Github if you haven't already. - Sat 8 PM CT, Read Milestone 2 specs - Thurs 7 PM CT, Add screenshots of successful installations to submission report. - Sat 8 PM CT                     |
+| xixiang3       | -                               |  Update role / experience on Github if you haven't already. - Sat 8 PM CT, Read Milestone 2 specs - Thurs 7 PM CT |
+</br>
+
+
+<b>Project Week 2</b>
+</br>
+Members present: List the NetID of the people who attended the meeting
+</br>
+Meeting notes: Explain the overall team progress and a summary of discussion
+</br>
+| NetID          | Progress from last week         | Tasks for next week   |
+| ---------------| --------------------------------| ----------------------|
+|                |                                 |                       |
+|                |                                 |                       |
+|                |                                 |                       |
+|                |                                 |                       |
+|                |                                 |                       |
+|                |                                 |                       |
+|                |                                 |                       |
+|                |                                 |                       |
+</br>
+
+
+<b>Project Week 3</b>
+</br>
+Members present: List the NetID of the people who attended the meeting
+</br>
+Meeting notes: Explain the overall team progress and a summary of discussion
+</br>
+| NetID          | Progress from last week         | Tasks for next week   |
+| ---------------| --------------------------------| ----------------------|
+|                |                                 |                       |
+|                |                                 |                       |
+|                |                                 |                       |
+|                |                                 |                       |
+|                |                                 |                       |
+|                |                                 |                       |
+|                |                                 |                       |
+|                |                                 |                       |
+</br>
+
+
+<b>Project Week 4</b>
+</br>
+Members present: List the NetID of the people who attended the meeting
+</br>
+Meeting notes: Explain the overall team progress and a summary of discussion
+</br>
+| NetID          | Progress from last week         | Tasks for next week   |
+| ---------------| --------------------------------| ----------------------|
+|                |                                 |                       |
+|                |                                 |                       |
+|                |                                 |                       |
+|                |                                 |                       |
+|                |                                 |                       |
+|                |                                 |                       |
+|                |                                 |                       |
+|                |                                 |                       |
+</br>
+
+
+<b>Project Week 5</b>
+</br>
+Members present: List the NetID of the people who attended the meeting
+</br>
+Meeting notes: Explain the overall team progress and a summary of discussion
+</br>
+| NetID          | Progress from last week         | Tasks for next week   |
+| ---------------| --------------------------------| ----------------------|
+|                |                                 |                       |
+|                |                                 |                       |
+|                |                                 |                       |
+|                |                                 |                       |
+|                |                                 |                       |
+|                |                                 |                       |
+|                |                                 |                       |
+|                |                                 |                       |
+</br>
+
+
+<b>Project Week 6</b>
+</br>
+Members present: List the NetID of the people who attended the meeting
+</br>
+Meeting notes: Explain the overall team progress and a summary of discussion
+</br>
+| NetID          | Progress from last week         | Tasks for next week   |
+| ---------------| --------------------------------| ----------------------|
+|                |                                 |                       |
+|                |                                 |                       |
+|                |                                 |                       |
+|                |                                 |                       |
+|                |                                 |                       |
+|                |                                 |                       |
+|                |                                 |                       |
+|                |                                 |                       |
+</br>
+
+
+<b>Project Week 7</b>
+</br>
+Members present: List the NetID of the people who attended the meeting
+</br>
+Meeting notes: Explain the overall team progress and a summary of discussion
+</br>
+| NetID          | Progress from last week         | Tasks for next week   |
+| ---------------| --------------------------------| ----------------------|
+|                |                                 |                       |
+|                |                                 |                       |
+|                |                                 |                       |
+|                |                                 |                       |
+|                |                                 |                       |
+|                |                                 |                       |
+|                |                                 |                       |
+|                |                                 |                       |
+</br>
+
+
+<b>Project Week 8</b>
+</br>
+Members present: List the NetID of the people who attended the meeting
+</br>
+Meeting notes: Explain the overall team progress and a summary of discussion
+</br>
+| NetID          | Progress from last week         | Tasks for next week   |
+| ---------------| --------------------------------| ----------------------|
+|                |                                 |                       |
+|                |                                 |                       |
+|                |                                 |                       |
+|                |                                 |                       |
+|                |                                 |                       |
+|                |                                 |                       |
+|                |                                 |                       |
+|                |                                 |                       |
+</br>
+
+
+<b>Project Week 9</b>
+</br>
+Members present: List the NetID of the people who attended the meeting
+</br>
+Meeting notes: Explain the overall team progress and a summary of discussion
+</br>
+| NetID          | Progress from last week         | Tasks for next week   |
+| ---------------| --------------------------------| ----------------------|
+|                |                                 |                       |
+|                |                                 |                       |
+|                |                                 |                       |
+|                |                                 |                       |
+|                |                                 |                       |
+|                |                                 |                       |
+|                |                                 |                       |
+|                |                                 |                       |
+</br>
+
+
+<b>Project Week 10</b>
+</br>
+Members present: List the NetID of the people who attended the meeting
+</br>
+Meeting notes: Explain the overall team progress and a summary of discussion
+</br>
+| NetID          | Progress from last week         | Tasks for next week   |
+| ---------------| --------------------------------| ----------------------|
+|                |                                 |                       |
+|                |                                 |                       |
+|                |                                 |                       |
+|                |                                 |                       |
+|                |                                 |                       |
+|                |                                 |                       |
+|                |                                 |                       |
+|                |                                 |                       |
+</br>
+
+
+<b>Project Week 11</b>
+</br>
+Members present: List the NetID of the people who attended the meeting
+</br>
+Meeting notes: Explain the overall team progress and a summary of discussion
+</br>
+| NetID          | Progress from last week         | Tasks for next week   |
+| ---------------| --------------------------------| ----------------------|
+|                |                                 |                       |
+|                |                                 |                       |
+|                |                                 |                       |
+|                |                                 |                       |
+|                |                                 |                       |
+|                |                                 |                       |
+|                |                                 |                       |
+|                |                                 |                       |
+</br>
+
+
+<b>Project Week 12</b>
+</br>
+Members present: List the NetID of the people who attended the meeting
+</br>
+Meeting notes: Explain the overall team progress and a summary of discussion
+</br>
+| NetID          | Progress from last week         | Tasks for next week   |
+| ---------------| --------------------------------| ----------------------|
+|                |                                 |                       |
+|                |                                 |                       |
+|                |                                 |                       |
+|                |                                 |                       |
+|                |                                 |                       |
+|                |                                 |                       |
+|                |                                 |                       |
+|                |                                 |                       |
+</br>
 
