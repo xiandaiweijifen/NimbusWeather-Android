@@ -9,7 +9,7 @@ The code for CS427 Android app.
 | ----------------- | ------------- | ----------------------------| ------------- | ----------------------------------------------------------------|
 | Xixiang Liu       | xixiang3      | Xixiang-Liu                 | Developer     |                                                                 |            
 | Aditya Kulkarni   | aak14         | AdIKuL12                    | Developer     |  Python, Golang and SQL                                         |
-| Kristen Ferracuti | kf20          | klf170082                   | Developer     |                                                                 |
+| Kristen Ferracuti | kf20          | klf170082                   | Developer     |  Python, SQL                                                               |
 | Longsheng Yan     | lyan11        | xiandaiweijifen             | Developer     |                                                                 |
 | Albert Men        | amen2         | AM019283                    | Manager       |  2 yrs full stack - Python / C# / Typescript / SQL              |
 | Anushka Shinde    | ashinde4      | ashinde6                    | TBD           |                                                                 |
