@@ -10,7 +10,7 @@ The code for CS427 Android app.
 | Xixiang Liu       | xixiang3      | Xixiang-Liu                 | Developer     |  Java SpringBoot/Python FastAPI, LLM deployment                 |            
 | Aditya Kulkarni   | aak14         | AdIKuL12                    | Developer     |  Python, Golang and SQL                                         |
 | Kristen Ferracuti | kf20          | klf170082                   | Developer     |  Python, SQL                                                               |
-| Longsheng Yan     | lyan11        | xiandaiweijifen             | Developer     |                                                                 |
+| Longsheng Yan     | lyan11        | xiandaiweijifen             | Developer     |  Python, SQL                                                               |
 | Albert Men        | amen2         | AM019283                    | Manager       |  2 yrs full stack - Python / C# / Typescript / SQL              |
 | Anushka Shinde    | ashinde4      | ashinde6                    | Developer     |  Java, Python, C#, Angular, React, SQL                          |
 |                   |               |                             |               |                                                                 |
