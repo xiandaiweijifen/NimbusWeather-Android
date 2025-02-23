@@ -29,6 +29,7 @@ Passcode: 019283 </br>
 </br> 
 </br>
 [Weekly Meeting Notes / Submissions](https://docs.google.com/document/d/1hx6vREIYfd8AfskNZL2kQZae7CLZ2JaoHaQ8BddVEZE/edit?usp=sharing)
+</br>
 <b>Project Week 1</b>
 </br>
 Members present: aak14, amen2, ashinde4, cw91, kf20, lyan11, pssingh2, xixiang3
