@@ -13,7 +13,7 @@ The code for CS427 Android app.
 | Longsheng Yan     | lyan11        | xiandaiweijifen             | Developer     |  Python, SQL                                                               |
 | Albert Men        | amen2         | AM019283                    | Manager       |  2 yrs full stack - Python / C# / Typescript / SQL              |
 | Anushka Shinde    | ashinde4      | ashinde6                    | Developer     |  Java, Python, C#, Angular, React, SQL                          |
-|                   |               |                             |               |                                                                 |
+| Chris Ward        | cw91          | doughnutsandcoffee          | Developer     |  Python, SQL                                                    |
 | Prabhat Singh     | pssingh2      | MrPrabhatShreeprakashSingh  | Tech Lead     | Legacy IBM to Open Source Java: My experience spans both worlds |
 <br/>
 
