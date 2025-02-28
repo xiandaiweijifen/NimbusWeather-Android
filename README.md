@@ -51,20 +51,20 @@ Notes: Everyone agreed on weekly meetings for now. @ Thursday 7 pm CT
 
 <b>Project Week 2</b>
 </br>
-Members present: List the NetID of the people who attended the meeting
+Members present: aak14, amen2, ashinde4, cw91, kf20, pssingh2, xixiang3
 </br>
-Meeting notes: Explain the overall team progress and a summary of discussion
+Meeting notes: Go over Milestone 2 and assign tasks
 </br>
 | NetID          | Progress from last week         | Tasks for next week   |
 | ---------------| --------------------------------| ----------------------|
-|                |                                 |                       |
-|                |                                 |                       |
-|                |                                 |                       |
-|                |                                 |                       |
-|                |                                 |                       |
-|                |                                 |                       |
-|                |                                 |                       |
-|                |                                 |                       |
+| aak14          | Finished setup                  |  Finish initial sketch of Transitional Graph and share with Prabhat - by 3/4 |
+| amen2          | Finished setup                  |  Finish use cases / requirements by 2/28 |
+| ashinde4       | Finished setup                  |  Finish initial sketch of Transitional Graph and share with Prabhat - by 3/4 |
+| cw91           | Finished setup                  |  Finish initial sketch of Class Diagram and share with Prabhat - by 3/4 |
+| kf20           | Finished setup                  |  Finish initial sketch of Class Diagram and share with Prabhat - by 3/4 |
+| lyan11         | Finished setup                  |  Finish initial sketch of Transitional Graph and share with Prabhat - by 3/4 |
+| pssingh2       | Finished setup                  |  Consolidate design ideas and submission - by Thurs 3/6                |
+| xixiang3       | Finished setup                  |  Finish initial sketch of Class Diagram and share with Prabhat - by 3/4 |
 </br>
 
 
