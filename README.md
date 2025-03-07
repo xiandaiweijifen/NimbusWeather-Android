@@ -70,20 +70,20 @@ Meeting notes: Go over Milestone 2 and assign tasks
 
 <b>Project Week 3</b>
 </br>
-Members present: List the NetID of the people who attended the meeting
+Members present: aak14, amen2, ashinde4, cw91, kf20, lyan11, pssingh2, xixiang3
 </br>
-Meeting notes: Explain the overall team progress and a summary of discussion
+Meeting notes: Discuss Milestone 2 submission.
 </br>
 | NetID          | Progress from last week         | Tasks for next week   |
 | ---------------| --------------------------------| ----------------------|
-|                |                                 |                       |
-|                |                                 |                       |
-|                |                                 |                       |
-|                |                                 |                       |
-|                |                                 |                       |
-|                |                                 |                       |
-|                |                                 |                       |
-|                |                                 |                       |
+| aak14          | Finished everything from last week                  |  Update transition diagram - by 3/6. Feedback + Read Milestone 3 - by 3/14 |
+| amen2          | Finished everything from last week                  |  Update reqs - by 3/6. Feedback + Read Milestone 3 - by 3/14 |
+| ashinde4       | Finished everything from last week                  |   Feedback + Read Milestone 3 - by 3/14 |
+| cw91           | Finished everything from last week                  |   Feedback + Read Milestone 3 - by 3/14 |
+| kf20           | Finished everything from last week                  |   Feedback + Read Milestone 3 - by 3/14 |
+| lyan11         | Finished everything from last week                  |   Feedback + Read Milestone 3 - by 3/14 |
+| pssingh2       | Finished everything from last week                  |   Consolidate submission. Feedback + Read Milestone 3 - by 3/14 |
+| xixiang3       | Finished everything from last week                  |   Feedback + Read Milestone 3 - by 3/14 |
 </br>
 
 
