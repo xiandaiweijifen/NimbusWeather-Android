@@ -89,20 +89,20 @@ Meeting notes: Discuss Milestone 2 submission.
 
 <b>Project Week 4</b>
 </br>
-Members present: List the NetID of the people who attended the meeting
+Members present: amen2, ashinde4, cw91, kf20, lyan11, pssingh2, xixiang3
 </br>
 Meeting notes: Explain the overall team progress and a summary of discussion
 </br>
 | NetID          | Progress from last week         | Tasks for next week   |
 | ---------------| --------------------------------| ----------------------|
-|                |                                 |                       |
-|                |                                 |                       |
-|                |                                 |                       |
-|                |                                 |                       |
-|                |                                 |                       |
-|                |                                 |                       |
-|                |                                 |                       |
-|                |                                 |                       |
+| aak14          | Finished everything from last week                  | Do Milestone 3 Task by 3/27 by due date in linked meeting notes  |
+| amen2          | Finished everything from last week                  |  Do Milestone 3 Task by 3/27 by due date in linked meeting notes |
+| ashinde4       | Finished everything from last week                  |  Do Milestone 3 Task by 3/27 by due date in linked meeting notes|
+| cw91           | Finished everything from last week                  | Do Milestone 3 Task by 3/27 by due date in linked meeting notes   |
+| kf20           | Finished everything from last week                  | Do Milestone 3 Task by 3/27 by due date in linked meeting notes   |
+| lyan11         | Finished everything from last week                  |  Do Milestone 3 Task by 3/27 by due date in linked meeting notes  |
+| pssingh2       | Finished everything from last week                  | Do Milestone 3 Task by 3/27 by due date in linked meeting notes |
+| xixiang3       | Finished everything from last week                  |   Do Milestone 3 Task by 3/27 by due date in linked meeting notes |
 </br>
 
 
