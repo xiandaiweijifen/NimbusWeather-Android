@@ -1,35 +1,71 @@
 package edu.uiuc.cs427app;
 
+import android.content.ContentValues;
+import android.content.SharedPreferences;
+import android.database.Cursor;
 import android.os.Bundle;
 import android.view.View;
-import android.widget.Button;
-import android.widget.TextView;
-import android.widget.Toast;
-
+import android.widget.EditText;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+import edu.uiuc.cs427app.UserContentProvider;
+import edu.uiuc.cs427app.CityAdapter;
+import java.util.ArrayList;
+import java.util.List;
+import edu.uiuc.cs427app.R;
 
 public class MainActivity extends AppCompatActivity {
-
-    private TextView textViewWelcome;
-    private Button buttonTest;
+    private RecyclerView recyclerView;
+    private CityAdapter cityAdapter;
+    private List<String> cityList = new ArrayList<>();
+    private SharedPreferences preferences;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        textViewWelcome = findViewById(R.id.textViewWelcome);
-        buttonTest = findViewById(R.id.buttonTest);
+        recyclerView = findViewById(R.id.recyclerView);
+        recyclerView.setLayoutManager(new LinearLayoutManager(this));
+        cityAdapter = new CityAdapter(cityList, this);
+        recyclerView.setAdapter(cityAdapter);
 
-        // Set welcome message
-        textViewWelcome.setText("Welcome to the App!");
+        preferences = getSharedPreferences("UserPrefs", MODE_PRIVATE);
+        loadCities();
+    }
 
-        // Test button click event
-        buttonTest.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Toast.makeText(MainActivity.this, "Button Clicked!", Toast.LENGTH_SHORT).show();
+    private void loadCities() {
+        Cursor cursor = getContentResolver().query(UserContentProvider.CONTENT_URI,
+                null, null, null, null);
+        if (cursor != null) {
+            cityList.clear();
+            while (cursor.moveToNext()) {
+                int columnIndex = cursor.getColumnIndex("city_name");
+                if (columnIndex != -1) {
+                    cityList.add(cursor.getString(columnIndex));
+                }
+
             }
-        });
+            cursor.close();
+        }
+        cityAdapter.notifyDataSetChanged();
+    }
+
+    public void addCity(View view) {
+        EditText cityInput = findViewById(R.id.cityInput);
+        String cityName = cityInput.getText().toString().trim();
+        if (!cityName.isEmpty() && !cityList.contains(cityName)) {
+            ContentValues values = new ContentValues();
+            values.put("city_name", cityName);
+            getContentResolver().insert(UserContentProvider.CONTENT_URI, values);
+            loadCities();
+            cityInput.setText("");
+        }
+    }
+
+    public void removeCity(String cityName) {
+        getContentResolver().delete(UserContentProvider.CONTENT_URI, "city_name=?", new String[]{cityName});
+        loadCities();
     }
 }

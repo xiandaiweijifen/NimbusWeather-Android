@@ -1,3 +1,8 @@
 <resources>
     <string name="app_name">Team 32</string>
+    <string-array name="theme_options">
+        <item>Light</item>
+        <item>Dark</item>
+        <item>Classic</item>
+    </string-array>
 </resources>

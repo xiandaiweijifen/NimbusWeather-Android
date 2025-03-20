@@ -10,13 +10,26 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.MyFirstApp">
 
-        <!-- MainActivity: The only activity in this version -->
-        <activity android:name=".MainActivity" android:exported="true">
+        <!-- LoginActivity: Now the first screen on app launch -->
+        <activity android:name=".LoginActivity" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
+
+        <!-- RegisterActivity: Handles user registration -->
+        <activity android:name=".RegisterActivity" android:exported="true"/>
+
+        <!-- MainActivity: Opened after successful login -->
+        <activity android:name=".MainActivity" android:exported="true"/>
+
+        <!-- Content Provider Declaration (For storing user data) -->
+        <provider
+            android:name=".UserContentProvider"
+            android:authorities="edu.uiuc.cs427app.provider"
+            android:exported="false"
+            android:grantUriPermissions="true"/>
 
     </application>
 </manifest>
