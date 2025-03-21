@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="appearanceButton" parent="Widget.MaterialComponents.Button">
+        <item name="android:backgroundTint">#F4F4F4</item>
+        <item name="android:textColor">#000</item>
+        <item name="android:strokeColor">#000</item>
+    </style>
+    <style name="AppTheme" parent="Theme.AppCompat.DayNight">
+    </style>
+</resources>
