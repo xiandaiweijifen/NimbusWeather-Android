@@ -9,7 +9,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.MyFirstApp">
 
-        <!-- MainActivity: The only activity in this version -->
+        <!-- MainActivity: The main page -->
         <activity android:name=".MainActivity" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
@@ -17,8 +17,10 @@
             </intent-filter>
         </activity>
 
+        <!-- RegisterActivity: The registration page -->
         <activity android:name=".RegisterActivity" android:exported="true"/>
 
+        <!-- authenticator is necessary for a custom account type -->
         <service android:name=".MyAuthenticatorService" android:exported="true">
             <intent-filter>
                 <action android:name="android.accounts.AccountAuthenticator" />
