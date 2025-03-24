@@ -8,12 +8,16 @@ import android.content.DialogInterface;
 import android.widget.EditText;
 import android.view.View;
 import android.view.LayoutInflater;
+import android.view.Window;
+import android.view.WindowManager;
+import android.view.Gravity;
 
 import androidx.fragment.app.DialogFragment;
 
 
 public class NewCityDialogFragment extends DialogFragment {
 
+    // Interface for activity listener response when user clicks on confirm/cancel dialog buttons
     public interface NewCityDialogListener {
         void onNewCityDialogPositiveClick(DialogFragment dialog, String city);
         void onNewCityDialogNegativeClick(DialogFragment dialog);
@@ -23,6 +27,7 @@ public class NewCityDialogFragment extends DialogFragment {
     private EditText editTextCity;
 
 
+    // Creates dialog that allows user to enter in city name to add to saved locations
     @Override
     public Dialog onCreateDialog(Bundle savedInstanceState) {
         LayoutInflater inflater = requireActivity().getLayoutInflater();
@@ -42,11 +47,19 @@ public class NewCityDialogFragment extends DialogFragment {
                         listener.onNewCityDialogNegativeClick(NewCityDialogFragment.this);
                     }
                 });
-        return builder.create();
+
+        Dialog dialog = builder.create();
+        Window window = dialog.getWindow();
+        WindowManager.LayoutParams dialogWindowLayoutParams = window.getAttributes();
+        dialogWindowLayoutParams.gravity = Gravity.TOP;
+        window.setAttributes(dialogWindowLayoutParams);
+
+        return dialog;
 
     }
 
 
+    // Attaches activity listener to NewCityDialogFragment
     @Override
     public void onAttach(Context context) {
         super.onAttach(context);
@@ -55,7 +68,7 @@ public class NewCityDialogFragment extends DialogFragment {
             // Create NewCityDialogListener to send new city name to MainActivity
             listener = (NewCityDialogListener) context;
         } catch (ClassCastException e) {
-            // Throw exception because NewActivity doesn't implement the interface
+            // Throw exception because MainActivity doesn't implement the interface
             throw new ClassCastException(getActivity()//activity.toString()
                     + " must implement NewCityDialogListener");
         }

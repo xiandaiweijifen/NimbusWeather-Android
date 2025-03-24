@@ -12,6 +12,7 @@ import androidx.fragment.app.DialogFragment;
 
 public class RemoveLocationDialogFragment extends DialogFragment {
 
+    // Interface for activity listener response when user clicks on confirm/cancel dialog buttons
     public interface RemoveLocationDialogListener {
         void onRemoveLocationDialogPositiveClick(DialogFragment dialog, ArrayList<String> removed_locations);
         void onRemoveLocationDialogNegativeClick(DialogFragment dialog);
@@ -20,15 +21,21 @@ public class RemoveLocationDialogFragment extends DialogFragment {
     private RemoveLocationDialogListener listener;
 
 
+    // Creates dialog that allows user to select locations to remove from stored list of locations
     @Override
     public Dialog onCreateDialog(Bundle savedInstanceState) {
+        AlertDialog.Builder builder = new AlertDialog.Builder(getActivity());
 
         ArrayList<Integer> removedLocationsIndices = new ArrayList<>();  // Locations to remove from locations list
         Bundle args = getArguments();
+        if(args == null){
+            return builder.create();
+        }
         ArrayList<String> savedLocations = getArguments().getStringArrayList("saved_locations");
+        if(savedLocations == null){
+            return builder.create();
+        }
 
-
-        AlertDialog.Builder builder = new AlertDialog.Builder(getActivity());
         builder.setTitle("Select Locations to Remove")
                 .setMultiChoiceItems(savedLocations.toArray(new CharSequence[0]), null, new DialogInterface.OnMultiChoiceClickListener(){
                     @Override
@@ -60,12 +67,10 @@ public class RemoveLocationDialogFragment extends DialogFragment {
 
         return builder.create();
 
-
-
     }
 
 
-
+    // Attaches activity listener to RemoveLocationDialogFragment
     @Override
     public void onAttach(Context context) {
         super.onAttach(context);
@@ -74,7 +79,7 @@ public class RemoveLocationDialogFragment extends DialogFragment {
             // Create RemoveLocationDialogListener to send new city name to MainActivity
             listener = (RemoveLocationDialogFragment.RemoveLocationDialogListener) context;
         } catch (ClassCastException e) {
-            // Throw exception because NewActivity doesn't implement the interface
+            // Throw exception because MainActivity doesn't implement the interface
             throw new ClassCastException(getActivity()//activity.toString()
                     + " must implement RemoveLocationDialogListener");
         }
