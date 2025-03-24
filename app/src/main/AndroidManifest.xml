@@ -17,6 +17,9 @@
             </intent-filter>
         </activity>
 
+        <!-- DetailsActivity: details for location -->
+        <activity android:name=".DetailsActivity" android:exported="true"/>
+
         <!-- RegisterActivity: The registration page -->
         <activity android:name=".RegisterActivity" android:exported="true"/>
 
