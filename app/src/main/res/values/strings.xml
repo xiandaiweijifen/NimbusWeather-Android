@@ -1,4 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+
 <resources>
     <string name="app_name">Team 32</string>
     <string name="input_new_city">New City Name</string>
+
+    <!-- Login Activity: Input   -->
+    <string name="login_message">Login to your account.</string>
+    <string name="username_hint">Username</string>
+    <string name="password_hint">Password</string>
+
+    <!-- Login Activity: Login    -->
+    <string name="login_button">Login</string>
+    <string name="input_error">Forgot your password eh, or maybe someone needs to register!</string>
+    <string name="login_success">Congrats you logged in mate!</string>
+    <string name="login_failure">Too many pints mate, these credentials are invalid</string>
+
+    <!-- Login Activity: Register   -->
+    <string name="account_prompt">Don\'t have an account? </string>
+    <string name="register_link">Register</string>
+
 </resources>
+
