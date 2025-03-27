@@ -13,7 +13,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 public class LoginActivity extends AppCompatActivity {
     private EditText editTextUsername, editTextPassword;
-    //private ImageButton togglePassword;
+
     private AccountManager accountManager;
     private static final String ACCOUNT_TYPE = "edu.uiuc.cs427app.account";
 
@@ -41,8 +41,8 @@ public class LoginActivity extends AppCompatActivity {
 
     // validate input credentials for login
     private void loginUser() {
-        String username = editTextUsername.getText().toString().trim();
-        String password = editTextPassword.getText().toString().trim();
+        String username = editTextUsername.getText().toString();
+        String password = editTextPassword.getText().toString();
 
         if (username.isEmpty() || password.isEmpty()) {
             Toast.makeText(this, R.string.input_error, Toast.LENGTH_SHORT).show();
