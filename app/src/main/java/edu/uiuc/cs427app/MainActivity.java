@@ -1,6 +1,7 @@
 package edu.uiuc.cs427app;
 
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -13,9 +14,14 @@ public class MainActivity extends AppCompatActivity {
 
     private TextView textViewWelcome;
     private Button buttonTest;
+    private SharedPreferences preferences;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        preferences = getSharedPreferences("colorTheme", MODE_PRIVATE);
+        // Remove dynamicTheme so default is selected
+        preferences.edit().remove("dynamicTheme").apply();
+
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
