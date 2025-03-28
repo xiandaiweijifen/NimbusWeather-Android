@@ -30,8 +30,14 @@ public class MainActivity extends AppCompatActivity implements NewCityDialogFrag
 
         textViewWelcome = findViewById(R.id.textViewWelcome);
 
-        // Set welcome message
-        textViewWelcome.setText("Welcome to the App!");
+        // Set the welcome message with team number
+        String username = getIntent().getStringExtra("username");
+
+        if (username != null && !username.isEmpty()) {
+            textViewWelcome.setText("Team 32 - " + username);
+        } else {
+            textViewWelcome.setText("Welcome to the App!");
+        }
 
         // click to navigate to the registration page
         Button buttonRegister = findViewById(R.id.buttonRegister);
@@ -72,8 +78,18 @@ public class MainActivity extends AppCompatActivity implements NewCityDialogFrag
                 dialog.show(getSupportFragmentManager(), "RemoveCityDialogFragment");
             }
         });
-
-
+      
+        // Click to return to the login page
+        Button buttonLogout = findViewById(R.id.buttonLogout);
+        buttonLogout.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(MainActivity.this, LoginActivity.class);
+                intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
+                startActivity(intent);
+                finish();
+            }
+        });
     }
 
 
