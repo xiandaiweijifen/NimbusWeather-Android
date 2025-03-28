@@ -108,20 +108,20 @@ Meeting notes: Explain the overall team progress and a summary of discussion
 
 <b>Project Week 5</b>
 </br>
-Members present: List the NetID of the people who attended the meeting
+Members present: aak14, amen2, ashinde4, cw91, kf20, lyan11, pssingh2
 </br>
 Meeting notes: Explain the overall team progress and a summary of discussion
 </br>
 | NetID          | Progress from last week         | Tasks for next week   |
 | ---------------| --------------------------------| ----------------------|
-|                |                                 |                       |
-|                |                                 |                       |
-|                |                                 |                       |
-|                |                                 |                       |
-|                |                                 |                       |
-|                |                                 |                       |
-|                |                                 |                       |
-|                |                                 |                       |
+| aak14          | Finished everything from last week                  | Wrap up Milestone 3 and start on Milestone 4 tasks mentioned in Google Docs  |
+| amen2          | Finished everything from last week                  | Record video for Milestone 3 |
+| ashinde4       | Wrote up code for task, waiting on a commit to get merged                  |   Wrap up Milestone 3 and start on Milestone 4 tasks mentioned in Google Docs|
+| cw91           | Wrote up a PR for Milestone 3                 |  Wrap up Milestone 3 and start on Milestone 4 tasks mentioned in Google Docs   |
+| kf20           | Finished everything from last week                  |  Wrap up Milestone 3 and start on Milestone 4 tasks mentioned in Google Docs   |
+| lyan11         | Wrote up code for task, waiting on a commit to get merged               |   Wrap up Milestone 3 and start on Milestone 4 tasks mentioned in Google Docs  |
+| pssingh2       | Finished everything from last week                  | Help with some code reviews on Milestone 3/4 |
+| xixiang3       | Wrote up a PR for Milestone 3               |   Wrap up Milestone 3 and start on Milestone 4 tasks mentioned in Google Docs |
 </br>
 
 
