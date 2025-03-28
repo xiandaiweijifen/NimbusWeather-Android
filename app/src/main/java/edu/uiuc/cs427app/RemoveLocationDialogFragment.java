@@ -44,7 +44,7 @@ public class RemoveLocationDialogFragment extends DialogFragment {
                             removedLocationsIndices.add(which);
                         }
                         else if (removedLocationsIndices.contains(which)) {
-                            removedLocationsIndices.remove(which);
+                            removedLocationsIndices.remove(Integer.valueOf(which));
                         }
                     }
                 })
@@ -53,9 +53,8 @@ public class RemoveLocationDialogFragment extends DialogFragment {
                     public void onClick(DialogInterface dialogInterface, int id) {
                         ArrayList<String> removedLocations = new ArrayList<>();
                         for(int i = 0; i < removedLocationsIndices.size(); i++){
-                            removedLocations.add(savedLocations.get(i));
+                            removedLocations.add(savedLocations.get(removedLocationsIndices.get(i)));
                         }
-
                         listener.onRemoveLocationDialogPositiveClick(RemoveLocationDialogFragment.this, removedLocations);
                     }
                 })
