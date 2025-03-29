@@ -18,8 +18,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 
 public class MainActivity extends AppCompatActivity implements NewCityDialogFragment.NewCityDialogListener,
-                                                                RemoveLocationDialogFragment.RemoveLocationDialogListener{
-
+                                                                RemoveLocationDialogFragment.RemoveLocationDialogListener {
     private TextView textViewWelcome;
     private Button buttonTest;
     private SharedPreferences preferences;
@@ -28,12 +27,21 @@ public class MainActivity extends AppCompatActivity implements NewCityDialogFrag
     private SharedPreferences locationPreferences;
     private ArrayList<String> savedLocations;
     private String username;
+    private int selectedTheme;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         preferences = getSharedPreferences("colorTheme", MODE_PRIVATE);
+
         // Remove dynamicTheme so default is selected
-        preferences.edit().remove("dynamicTheme").apply();
+        if (preferences.contains("dynamicTheme")) {
+            preferences.edit().remove("dynamicTheme").apply();
+        }
+
+        // Retrieve selected theme for user
+        selectedTheme = preferences.getInt("selectedTheme", R.style.Theme_MyFirstApp);
+        // Set the theme
+        setTheme(selectedTheme);
 
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);

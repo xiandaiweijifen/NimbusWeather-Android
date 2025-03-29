@@ -66,8 +66,10 @@ public class RegisterActivity extends AppCompatActivity {
                 boolean accountCreated = accountManager.addAccountExplicitly(account, password, null);
 
                 if (accountCreated) {
+                    selectedTheme = preferences.getInt("dynamicTheme", R.style.Theme_MyFirstApp);
                     accountManager.setUserData(account, "designTheme", String.valueOf(selectedTheme));
 
+                    // Save the selected theme
                     SharedPreferences.Editor editor = preferences.edit();
                     editor.putInt("selectedTheme", selectedTheme);
                     editor.apply();
