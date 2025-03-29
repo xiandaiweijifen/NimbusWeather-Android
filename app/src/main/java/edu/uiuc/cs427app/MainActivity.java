@@ -4,10 +4,8 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.TextView;
-import android.widget.Toast;
 import android.widget.LinearLayout;
 
 
@@ -18,9 +16,10 @@ import java.util.ArrayList;
 import java.util.Arrays;
 
 public class MainActivity extends AppCompatActivity implements NewCityDialogFragment.NewCityDialogListener,
-                                                                RemoveLocationDialogFragment.RemoveLocationDialogListener{
-
+                                                                RemoveLocationDialogFragment.RemoveLocationDialogListener {
     private TextView textViewWelcome;
+    private Button buttonTest;
+    private SharedPreferences themePreferences;
 
     private LinearLayout locationContainer;
     private SharedPreferences locationPreferences;
@@ -29,6 +28,18 @@ public class MainActivity extends AppCompatActivity implements NewCityDialogFrag
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        themePreferences = getSharedPreferences("colorTheme", MODE_PRIVATE);
+
+        // Remove dynamicTheme so default is selected
+        if (themePreferences.contains("dynamicTheme")) {
+            themePreferences.edit().remove("dynamicTheme").apply();
+        }
+
+        // Retrieve selected theme for user
+        int selectedTheme = themePreferences.getInt("selectedTheme", R.style.Theme_MyFirstApp);
+        // Set the theme
+        setTheme(selectedTheme);
+
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
@@ -98,7 +109,7 @@ public class MainActivity extends AppCompatActivity implements NewCityDialogFrag
                 dialog.show(getSupportFragmentManager(), "RemoveCityDialogFragment");
             }
         });
-      
+
         // Click to return to the login page
         Button buttonLogout = findViewById(R.id.buttonLogout);
         buttonLogout.setOnClickListener(new View.OnClickListener() {
