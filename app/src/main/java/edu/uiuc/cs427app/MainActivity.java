@@ -1,6 +1,7 @@
 package edu.uiuc.cs427app;
 
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.View;
 import android.view.ViewGroup;
@@ -14,6 +15,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.DialogFragment;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 
 public class MainActivity extends AppCompatActivity implements NewCityDialogFragment.NewCityDialogListener,
                                                                 RemoveLocationDialogFragment.RemoveLocationDialogListener{
@@ -21,7 +23,9 @@ public class MainActivity extends AppCompatActivity implements NewCityDialogFrag
     private TextView textViewWelcome;
 
     private LinearLayout locationContainer;
-    private ArrayList<String> savedLocations; // TODO: Needs to be stored for different accounts
+    private SharedPreferences locationPreferences;
+    private ArrayList<String> savedLocations;
+    private String username;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -30,14 +34,16 @@ public class MainActivity extends AppCompatActivity implements NewCityDialogFrag
 
         textViewWelcome = findViewById(R.id.textViewWelcome);
 
+
         // Set the welcome message with team number
-        String username = getIntent().getStringExtra("username");
+        username = getIntent().getStringExtra("username");
 
         if (username != null && !username.isEmpty()) {
             textViewWelcome.setText("Team 32 - " + username);
         } else {
             textViewWelcome.setText("Welcome to the App!");
         }
+
 
         // click to navigate to the registration page
         Button buttonRegister = findViewById(R.id.buttonRegister);
@@ -49,11 +55,25 @@ public class MainActivity extends AppCompatActivity implements NewCityDialogFrag
             }
         });
 
-        // TODO: Needs to take input from stored locations
-        savedLocations = new ArrayList<>();
-
         // Container to store all locations
         locationContainer = findViewById(R.id.locationContainer);
+
+        // Get user saved locations
+        locationPreferences = getSharedPreferences("userLocations", MODE_PRIVATE);
+        String stringLocations = locationPreferences.getString(username, "");
+        if(!stringLocations.equals("")){
+            String[] locations = stringLocations.split(",");
+            savedLocations = new ArrayList<String>(Arrays.asList(locations));
+        }
+        else{
+            savedLocations = new ArrayList<>();
+        }
+
+        // Add all saved cities to main page
+        for(String city : savedLocations){
+            LinearLayout newLocation = createLocationRow(city);
+            locationContainer.addView(newLocation);
+        }
 
         // Click to open dialog to add new location
         Button buttonAddLocation = findViewById(R.id.buttonAddLocation);
@@ -97,38 +117,13 @@ public class MainActivity extends AppCompatActivity implements NewCityDialogFrag
     public void onNewCityDialogPositiveClick(DialogFragment dialog, String cityName) {
         // Save new cityName
         savedLocations.add(cityName);
+        String locationString = String.join(",", savedLocations);
+        locationPreferences = getSharedPreferences("userLocations", MODE_PRIVATE);
+        SharedPreferences.Editor editor = locationPreferences.edit();
+        editor.putString(username, locationString);
+        editor.apply();
 
-        float scale = getResources().getDisplayMetrics().density;
-
-        LinearLayout newLocation = new LinearLayout(MainActivity.this);
-        newLocation.setOrientation(LinearLayout.HORIZONTAL);
-        LinearLayout.LayoutParams newLocationParams = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT,
-                                                                LinearLayout.LayoutParams.WRAP_CONTENT);
-        newLocation.setLayoutParams(newLocationParams);
-
-        TextView textCity = new TextView(MainActivity.this);
-        textCity.setText(cityName);
-        LinearLayout.LayoutParams textCityParams = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT,
-                                                                LinearLayout.LayoutParams.WRAP_CONTENT);
-        textCityParams.weight = 1;
-        textCity.setLayoutParams(textCityParams);
-
-        Button buttonCityDetails = new Button(MainActivity.this);
-        buttonCityDetails.setText("Show details");
-        LinearLayout.LayoutParams buttonCityDetailsParams = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT,
-                                                                (int) (45 * scale + 0.5f));
-        buttonCityDetails.setLayoutParams(buttonCityDetailsParams);
-        buttonCityDetails.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view){
-                Intent intent = new Intent(MainActivity.this, DetailsActivity.class);
-                intent.putExtra("city", cityName);
-                startActivity(intent);
-            }
-        });
-
-        newLocation.addView(textCity);
-        newLocation.addView(buttonCityDetails);
+        LinearLayout newLocation = createLocationRow(cityName);
         locationContainer.addView(newLocation);
 
     }
@@ -146,13 +141,59 @@ public class MainActivity extends AppCompatActivity implements NewCityDialogFrag
                 locationContainer.removeView(locationLayout);
             }
         }
+
+        // Save updated locations
         for (String location : removed_locations){
             savedLocations.remove(location);
         }
+        String locationString = String.join(",", savedLocations);
+        locationPreferences = getSharedPreferences("userLocations", MODE_PRIVATE);
+        SharedPreferences.Editor editor = locationPreferences.edit();
+        editor.putString(username, locationString);
+        editor.apply();
+
+
     }
 
     // User clicks cancel in dialog for remove location, do nothing
     public void onRemoveLocationDialogNegativeClick(DialogFragment dialog) {
+    }
+
+    // Creates new row of city name and buttons to be added
+    public LinearLayout createLocationRow(String cityName){
+        float scale = getResources().getDisplayMetrics().density;
+
+        LinearLayout newLocation = new LinearLayout(MainActivity.this);
+        newLocation.setOrientation(LinearLayout.HORIZONTAL);
+        LinearLayout.LayoutParams newLocationParams = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT);
+        newLocation.setLayoutParams(newLocationParams);
+
+        TextView textCity = new TextView(MainActivity.this);
+        textCity.setText(cityName);
+        LinearLayout.LayoutParams textCityParams = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT);
+        textCityParams.weight = 1;
+        textCity.setLayoutParams(textCityParams);
+
+        Button buttonCityDetails = new Button(MainActivity.this);
+        buttonCityDetails.setText("Show details");
+        LinearLayout.LayoutParams buttonCityDetailsParams = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT,
+                (int) (45 * scale + 0.5f));
+        buttonCityDetails.setLayoutParams(buttonCityDetailsParams);
+        buttonCityDetails.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view){
+                Intent intent = new Intent(MainActivity.this, DetailsActivity.class);
+                intent.putExtra("city", cityName);
+                startActivity(intent);
+            }
+        });
+
+        newLocation.addView(textCity);
+        newLocation.addView(buttonCityDetails);
+
+        return newLocation;
     }
 
 
