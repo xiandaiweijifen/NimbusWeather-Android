@@ -9,13 +9,21 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.MyFirstApp">
 
-        <!-- MainActivity: The main page -->
-        <activity android:name=".MainActivity" android:exported="true">
+        <!-- LoginActivity: App entry point -->
+        <activity android:name=".LoginActivity" android:exported="true">
             <intent-filter>
-                <action android:name="android.intent.action.MAIN"/>
-                <category android:name="android.intent.category.LAUNCHER"/>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- MainActivity: The main page -->
+        <activity android:name=".MainActivity" android:exported="true">
+        <!-- CW removed intent, login is now LAUNCHER -->
+        </activity>
+
+        <!-- DetailsActivity: details for location -->
+        <activity android:name=".DetailsActivity" android:exported="true"/>
 
         <!-- RegisterActivity: The registration page -->
         <activity android:name=".RegisterActivity" android:exported="true"/>
