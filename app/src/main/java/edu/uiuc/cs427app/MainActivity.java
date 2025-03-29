@@ -4,10 +4,8 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.TextView;
-import android.widget.Toast;
 import android.widget.LinearLayout;
 
 
@@ -21,25 +19,24 @@ public class MainActivity extends AppCompatActivity implements NewCityDialogFrag
                                                                 RemoveLocationDialogFragment.RemoveLocationDialogListener {
     private TextView textViewWelcome;
     private Button buttonTest;
-    private SharedPreferences preferences;
+    private SharedPreferences themePreferences;
 
     private LinearLayout locationContainer;
     private SharedPreferences locationPreferences;
     private ArrayList<String> savedLocations;
     private String username;
-    private int selectedTheme;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        preferences = getSharedPreferences("colorTheme", MODE_PRIVATE);
+        themePreferences = getSharedPreferences("colorTheme", MODE_PRIVATE);
 
         // Remove dynamicTheme so default is selected
-        if (preferences.contains("dynamicTheme")) {
-            preferences.edit().remove("dynamicTheme").apply();
+        if (themePreferences.contains("dynamicTheme")) {
+            themePreferences.edit().remove("dynamicTheme").apply();
         }
 
         // Retrieve selected theme for user
-        selectedTheme = preferences.getInt("selectedTheme", R.style.Theme_MyFirstApp);
+        int selectedTheme = themePreferences.getInt("selectedTheme", R.style.Theme_MyFirstApp);
         // Set the theme
         setTheme(selectedTheme);
 

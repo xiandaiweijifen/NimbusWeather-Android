@@ -24,13 +24,13 @@ public class RegisterActivity extends AppCompatActivity {
     private static final String ACCOUNT_TYPE = "edu.uiuc.cs427app.account";
     private int selectedTheme = R.style.Theme_MyFirstApp;
     private FloatingActionButton selectedColorButton;
-    private SharedPreferences preferences;
+    private SharedPreferences themePreferences;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         // Retrieve the last stored theme or the default and set the theme
-        preferences = getSharedPreferences("colorTheme", MODE_PRIVATE);
-        int themeId = preferences.getInt("dynamicTheme", R.style.Theme_MyFirstApp);
+        themePreferences = getSharedPreferences("colorTheme", MODE_PRIVATE);
+        int themeId = themePreferences.getInt("dynamicTheme", R.style.Theme_MyFirstApp);
         setTheme(themeId);
 
         super.onCreate(savedInstanceState);
@@ -66,11 +66,11 @@ public class RegisterActivity extends AppCompatActivity {
                 boolean accountCreated = accountManager.addAccountExplicitly(account, password, null);
 
                 if (accountCreated) {
-                    selectedTheme = preferences.getInt("dynamicTheme", R.style.Theme_MyFirstApp);
+                    selectedTheme = themePreferences.getInt("dynamicTheme", R.style.Theme_MyFirstApp);
                     accountManager.setUserData(account, "designTheme", String.valueOf(selectedTheme));
 
                     // Save the selected theme
-                    SharedPreferences.Editor editor = preferences.edit();
+                    SharedPreferences.Editor editor = themePreferences.edit();
                     editor.putInt("selectedTheme", selectedTheme);
                     editor.apply();
 
@@ -115,7 +115,7 @@ public class RegisterActivity extends AppCompatActivity {
                         break;
                 }
                 // Save selected theme to dynamicTheme key
-                SharedPreferences.Editor editor = preferences.edit();
+                SharedPreferences.Editor editor = themePreferences.edit();
                 editor.putInt("dynamicTheme", selectedTheme);
                 editor.apply();
                 // Recreate page so theme is applied
