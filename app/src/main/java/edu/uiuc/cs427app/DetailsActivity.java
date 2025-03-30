@@ -17,6 +17,16 @@ public class DetailsActivity extends AppCompatActivity implements View.OnClickLi
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_details);
 
+        // Retrieve the username from the Intent and update the title accordingly
+        String username = getIntent().getStringExtra("username");
+        if (getSupportActionBar() != null) {
+            if (username != null && !username.isEmpty()) {
+                getSupportActionBar().setTitle("Team 32 - " + username);
+            } else {
+                getSupportActionBar().setTitle("Team 32");
+            }
+        }
+
         // Process the Intent payload that has opened this Activity and show the information accordingly
         String cityName = getIntent().getStringExtra("city").toString();
         String welcome = "Welcome to the "+cityName;
