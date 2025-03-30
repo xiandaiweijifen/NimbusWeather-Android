@@ -34,9 +34,11 @@ public class MainActivity extends AppCompatActivity implements NewCityDialogFrag
         if (themePreferences.contains("dynamicTheme")) {
             themePreferences.edit().remove("dynamicTheme").apply();
         }
+        // Set the welcome message with team number
+        username = getIntent().getStringExtra("username");
 
         // Retrieve selected theme for user
-        int selectedTheme = themePreferences.getInt("selectedTheme", R.style.Theme_MyFirstApp);
+        int selectedTheme = themePreferences.getInt(username, R.style.Theme_MyFirstApp);
         // Set the theme
         setTheme(selectedTheme);
 
@@ -46,8 +48,6 @@ public class MainActivity extends AppCompatActivity implements NewCityDialogFrag
         textViewWelcome = findViewById(R.id.textViewWelcome);
 
 
-        // Set the welcome message with team number
-        username = getIntent().getStringExtra("username");
 
         if (username != null && !username.isEmpty()) {
             textViewWelcome.setText("Team 32 - " + username);
