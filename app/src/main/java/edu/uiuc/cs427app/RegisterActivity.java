@@ -71,11 +71,12 @@ public class RegisterActivity extends AppCompatActivity {
 
                     // Save the selected theme
                     SharedPreferences.Editor editor = themePreferences.edit();
-                    editor.putInt("selectedTheme", selectedTheme);
+                    editor.putInt(userName, selectedTheme);
                     editor.apply();
 
                     Toast.makeText(RegisterActivity.this, "Registration Successful", Toast.LENGTH_SHORT).show();
                     Intent intent = new Intent(RegisterActivity.this, MainActivity.class);
+                    intent.putExtra("username", userName);
                     startActivity(intent);
                     finish();
                 } else {
