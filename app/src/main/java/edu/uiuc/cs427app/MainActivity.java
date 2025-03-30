@@ -206,6 +206,7 @@ public class MainActivity extends AppCompatActivity implements NewCityDialogFrag
             public void onClick(View view){
                 Intent intent = new Intent(MainActivity.this, DetailsActivity.class);
                 intent.putExtra("city", cityName);
+                intent.putExtra("username", username);
                 startActivity(intent);
             }
         });
