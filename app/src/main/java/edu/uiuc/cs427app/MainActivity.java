@@ -56,15 +56,16 @@ public class MainActivity extends AppCompatActivity implements NewCityDialogFrag
         }
 
 
-        // click to navigate to the registration page
-        Button buttonRegister = findViewById(R.id.buttonRegister);
-        buttonRegister.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Intent intent = new Intent(MainActivity.this, RegisterActivity.class);
-                startActivity(intent);
-            }
-        });
+        // deprecated button: click to navigate to the registration page
+        // now only the login page can navigate to the registration page
+        //Button buttonRegister = findViewById(R.id.buttonRegister);
+        //buttonRegister.setOnClickListener(new View.OnClickListener() {
+        //    @Override
+        //    public void onClick(View view) {
+        //        Intent intent = new Intent(MainActivity.this, RegisterActivity.class);
+        //        startActivity(intent);
+        //    }
+        //});
 
         // Container to store all locations
         locationContainer = findViewById(R.id.locationContainer);
