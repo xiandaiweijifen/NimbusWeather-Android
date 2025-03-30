@@ -46,13 +46,21 @@ public class MainActivity extends AppCompatActivity implements NewCityDialogFrag
         textViewWelcome = findViewById(R.id.textViewWelcome);
 
 
-        // Set the welcome message with team number
+        // Set the welcome message
+        textViewWelcome.setText("Welcome to the App!");
         username = getIntent().getStringExtra("username");
 
         if (username != null && !username.isEmpty()) {
-            textViewWelcome.setText("Team 32 - " + username);
+            textViewWelcome.setText("Welcome to the App, " + username + "！");
         } else {
             textViewWelcome.setText("Welcome to the App!");
+        }
+
+        // Set the APP title with username
+        if (username != null && !username.isEmpty()) {
+            setTitle("Team 32 - " + username);
+        } else {
+            setTitle("Team 32");
         }
 
 
