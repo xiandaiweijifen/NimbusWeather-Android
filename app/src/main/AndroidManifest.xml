@@ -38,5 +38,8 @@
                 android:resource="@xml/authenticator"/>
         </service>
 
+        <!-- WeatherActivity: location weather page -->
+        <activity android:name=".WeatherActivity" android:exported="true"/>
+
     </application>
 </manifest>

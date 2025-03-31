@@ -198,6 +198,21 @@ public class MainActivity extends AppCompatActivity implements NewCityDialogFrag
         textCityParams.weight = 1;
         textCity.setLayoutParams(textCityParams);
 
+        Button buttonWeather = new Button(MainActivity.this);
+        buttonWeather.setText("Weather");
+        LinearLayout.LayoutParams buttonWeatherParams = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT,
+                (int) (45 * scale + 0.5f));
+        buttonWeather.setLayoutParams(buttonWeatherParams);
+        buttonWeather.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view){
+                Intent intent = new Intent(MainActivity.this, WeatherActivity.class);
+                intent.putExtra("city", cityName);
+                intent.putExtra("username", username);
+                startActivity(intent);
+            }
+        });
+
         Button buttonCityDetails = new Button(MainActivity.this);
         buttonCityDetails.setText("Show details");
         LinearLayout.LayoutParams buttonCityDetailsParams = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT,
@@ -214,6 +229,7 @@ public class MainActivity extends AppCompatActivity implements NewCityDialogFrag
         });
 
         newLocation.addView(textCity);
+        newLocation.addView(buttonWeather);
         newLocation.addView(buttonCityDetails);
 
         return newLocation;
