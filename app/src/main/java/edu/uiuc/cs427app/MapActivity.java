@@ -4,7 +4,6 @@ package edu.uiuc.cs427app;
 import android.os.Bundle;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
-import android.webkit.WebViewClient;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -16,14 +15,13 @@ import com.android.volley.Request;
 import com.android.volley.Response;
 import com.android.volley.VolleyError;
 import com.android.volley.toolbox.JsonObjectRequest;
-import com.android.volley.toolbox.Volley;
 
 import org.json.JSONArray; // For handling JSON arrays from the API response
 import org.json.JSONObject; // For handling JSON objects from the API response
 
 public class MapActivity extends AppCompatActivity {
     // My Google Maps API key (hidden for security)
-    String GOOGLE_MAPS_API_KEY = "X";
+    String GOOGLE_MAPS_API_KEY = "AIzaSyAQc2wjvZIERD6kVI3CVgaGqnB191DWGbc";
 
     // Declared TextViews to show the city name, latitude, and longitude on the screen
     private TextView latitudeView, longitudeView, cityView;
@@ -88,7 +86,6 @@ public class MapActivity extends AppCompatActivity {
                 try {
                     // Gets results array.
                     JSONArray res = response.getJSONArray("results");
-
                     if (res.length() > 0) {
                         // Get the first result as a JSON object
                         JSONObject cityData = res.getJSONObject(0);
@@ -97,6 +94,7 @@ public class MapActivity extends AppCompatActivity {
                         latitude = cityData.getDouble("latitude");
                         longitude = cityData.getDouble("longitude");
 
+                        //Setting text in their respective placeholders.
                         cityView.setText("City: " + name);
                         latitudeView.setText("Latitude: " + latitude);
                         longitudeView.setText("Longitude: " + longitude);
@@ -117,7 +115,7 @@ public class MapActivity extends AppCompatActivity {
             }
         });
 
-        // Add the JSON request to the queue to execute it
+        // Add the JSON request to the queue to execute it.
         requestQueue.add(jsonObjectRequest);
     }
 
