@@ -214,14 +214,14 @@ public class MainActivity extends AppCompatActivity implements NewCityDialogFrag
         });
 
         Button buttonCityDetails = new Button(MainActivity.this);
-        buttonCityDetails.setText("Show details");
+        buttonCityDetails.setText("Map");
         LinearLayout.LayoutParams buttonCityDetailsParams = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT,
                 (int) (45 * scale + 0.5f));
         buttonCityDetails.setLayoutParams(buttonCityDetailsParams);
         buttonCityDetails.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view){
-                Intent intent = new Intent(MainActivity.this, DetailsActivity.class);
+                Intent intent = new Intent(MainActivity.this, MapActivity.class);
                 intent.putExtra("city", cityName);
                 intent.putExtra("username", username);
                 startActivity(intent);
