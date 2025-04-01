@@ -23,7 +23,7 @@ import org.json.JSONObject; // For handling JSON objects from the API response
 
 public class MapActivity extends AppCompatActivity {
     // My Google Maps API key (hidden for security)
-    String GOOGLE_MAPS_API_KEY = "AIzaSyAQc2wjvZIERD6kVI3CVgaGqnB191DWGbc";
+    String GOOGLE_MAPS_API_KEY = "X";
 
     // Declared TextViews to show the city name, latitude, and longitude on the screen
     private TextView latitudeView, longitudeView, cityView;
