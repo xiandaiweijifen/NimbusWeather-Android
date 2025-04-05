@@ -10,6 +10,9 @@ import androidx.appcompat.app.AppCompatActivity;
 public class WeatherActivity extends AppCompatActivity {
 
     String cityName;
+
+    double latitude;
+    double longitude;
     TextView textCity;
     TextView textDate;
     TextView textTemperature;
@@ -34,6 +37,8 @@ public class WeatherActivity extends AppCompatActivity {
         }
 
         cityName = getIntent().getStringExtra("city");
+        latitude = getIntent().getDoubleExtra("latitude", 0);
+        longitude = getIntent().getDoubleExtra("longitude", 0);
 
         if(getIntent().getStringExtra("city") != null){
             textCity = findViewById(R.id.cityname);
