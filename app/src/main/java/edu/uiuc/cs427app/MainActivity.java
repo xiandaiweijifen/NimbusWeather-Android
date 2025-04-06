@@ -7,24 +7,41 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
 import android.widget.LinearLayout;
+import android.widget.Toast;
 
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.DialogFragment;
 
+import com.android.volley.Request;
+import com.android.volley.RequestQueue;
+import com.android.volley.Response;
+import com.android.volley.VolleyError;
+import com.android.volley.toolbox.JsonObjectRequest;
+import com.android.volley.toolbox.Volley;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
+
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
 
 public class MainActivity extends AppCompatActivity implements NewCityDialogFragment.NewCityDialogListener,
-                                                                RemoveLocationDialogFragment.RemoveLocationDialogListener {
+                                                                RemoveLocationDialogFragment.RemoveLocationDialogListener,
+                                                                SelectLocationDialogFragment.SelectLocationDialogListener {
     private TextView textViewWelcome;
-    private Button buttonTest;
     private SharedPreferences themePreferences;
 
     private LinearLayout locationContainer;
     private SharedPreferences locationPreferences;
     private ArrayList<String> savedLocations;
+
+    private SharedPreferences latitudeLongitudePreferences;
     private String username;
+
+    private ArrayList<String> cityMatches;
+    private HashMap<String, String> cityMatchesCoordinates = new HashMap<>();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -84,7 +101,7 @@ public class MainActivity extends AppCompatActivity implements NewCityDialogFrag
         locationPreferences = getSharedPreferences("userLocations", MODE_PRIVATE);
         String stringLocations = locationPreferences.getString(username, "");
         if(!stringLocations.equals("")){
-            String[] locations = stringLocations.split(",");
+            String[] locations = stringLocations.split("#");
             savedLocations = new ArrayList<String>(Arrays.asList(locations));
         }
         else{
@@ -107,6 +124,8 @@ public class MainActivity extends AppCompatActivity implements NewCityDialogFrag
             }
 
         });
+
+        cityMatches = new ArrayList<>();
 
         // Click to open dialog to remove a location
         Button buttonRemoveLocation = findViewById(R.id.buttonRemoveLocation);
@@ -135,18 +154,9 @@ public class MainActivity extends AppCompatActivity implements NewCityDialogFrag
     }
 
 
-    // User clicks Confirm button to add new city in dialog -> city added to locations on main screen
+    // User clicks Confirm button to add new city in dialog -> opens new dialog to select city from matching cities
     public void onNewCityDialogPositiveClick(DialogFragment dialog, String cityName) {
-        // Save new cityName
-        savedLocations.add(cityName);
-        String locationString = String.join(",", savedLocations);
-        locationPreferences = getSharedPreferences("userLocations", MODE_PRIVATE);
-        SharedPreferences.Editor editor = locationPreferences.edit();
-        editor.putString(username, locationString);
-        editor.apply();
-
-        LinearLayout newLocation = createLocationRow(cityName);
-        locationContainer.addView(newLocation);
+        matchCityName(cityName);
 
     }
 
@@ -168,7 +178,7 @@ public class MainActivity extends AppCompatActivity implements NewCityDialogFrag
         for (String location : removed_locations){
             savedLocations.remove(location);
         }
-        String locationString = String.join(",", savedLocations);
+        String locationString = String.join("#", savedLocations);
         locationPreferences = getSharedPreferences("userLocations", MODE_PRIVATE);
         SharedPreferences.Editor editor = locationPreferences.edit();
         editor.putString(username, locationString);
@@ -179,6 +189,34 @@ public class MainActivity extends AppCompatActivity implements NewCityDialogFrag
 
     // User clicks cancel in dialog for remove location, do nothing
     public void onRemoveLocationDialogNegativeClick(DialogFragment dialog) {
+    }
+
+    // User clicks confirm in dialog for select locations -> specific location is added
+    public void onSelectLocationDialogPositiveClick(DialogFragment dialog, String cityName){
+
+        // Save new cityName
+        savedLocations.add(cityName);
+        String locationString = String.join("#", savedLocations);
+        locationPreferences = getSharedPreferences("userLocations", MODE_PRIVATE);
+        SharedPreferences.Editor editor = locationPreferences.edit();
+        editor.putString(username, locationString);
+        editor.apply();
+
+        // Save latitude and longitude
+        latitudeLongitudePreferences = getSharedPreferences("locationLatitudeLongitude", MODE_PRIVATE);
+        SharedPreferences.Editor latlongeditor = latitudeLongitudePreferences.edit();
+        String latitude = cityMatchesCoordinates.get(cityName).split(",")[0];
+        String longitude = cityMatchesCoordinates.get(cityName).split(",")[1];
+        latlongeditor.putString(cityName,latitude + "," + longitude);
+        latlongeditor.apply();
+
+        LinearLayout newLocation = createLocationRow(cityName);
+        locationContainer.addView(newLocation);
+
+    }
+
+    // User clicks cancel in dialog for select location, do nothing
+    public void onSelectLocationDialogNegativeClick(DialogFragment dialog) {
     }
 
     // Creates new row of city name and buttons to be added
@@ -209,6 +247,14 @@ public class MainActivity extends AppCompatActivity implements NewCityDialogFrag
                 Intent intent = new Intent(MainActivity.this, WeatherActivity.class);
                 intent.putExtra("city", cityName);
                 intent.putExtra("username", username);
+
+                latitudeLongitudePreferences = getSharedPreferences("locationLatitudeLongitude", MODE_PRIVATE);
+                String latitudeLongitude = latitudeLongitudePreferences.getString(cityName, "");
+                if(!latitudeLongitude.equals("")){
+                    intent.putExtra("latitude", Double.parseDouble(latitudeLongitude.split(",")[0]));
+                    intent.putExtra("longitude", Double.parseDouble(latitudeLongitude.split(",")[1]));
+                }
+
                 startActivity(intent);
             }
         });
@@ -234,6 +280,70 @@ public class MainActivity extends AppCompatActivity implements NewCityDialogFrag
 
         return newLocation;
     }
+
+
+    // JSON request to get matches for cityName, opens dialog for user to select from matches
+    public void matchCityName(String cityName){
+        // Create a new Volley request queue for network requests
+        RequestQueue requestQueue = Volley.newRequestQueue(this);
+
+        cityMatches = new ArrayList<>();
+
+        // Geocoding api for getting latitude and longitude.
+        String url = "https://geocoding-api.open-meteo.com/v1/search?name=" + cityName + "&count=10&language=en&format=json";
+
+        // Create a JSON request to fetch the city data.
+        JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(Request.Method.GET, url, null, new Response.Listener<JSONObject>() {
+            @Override
+            public void onResponse(JSONObject response) {
+                try {
+                    // Gets results array.
+                    JSONArray res = response.getJSONArray("results");
+                    if (res.length() > 0) {
+                        for(int i=0; i < res.length(); i++){
+                            JSONObject cityData = res.getJSONObject(i);
+
+                            String name = cityData.getString("name");
+                            String state = cityData.getString("admin1");
+                            String country = cityData.getString("country");
+                            double latitude = cityData.getDouble("latitude");
+                            double longitude = cityData.getDouble("longitude");
+
+                            cityMatches.add(name + ", " + state + ", " + country);
+                            cityMatchesCoordinates.put(name + ", " + state + ", " + country, latitude + ", " + longitude);
+
+                        }
+
+
+                        runOnUiThread(new Runnable() {
+                            @Override
+                            public void run() {
+                                Bundle args = new Bundle();
+                                args.putStringArrayList("cityMatches", cityMatches);
+                                DialogFragment dialogSelectCity = new SelectLocationDialogFragment();
+                                dialogSelectCity.setArguments(args);
+                                dialogSelectCity.show(getSupportFragmentManager(), "SelectCityDialogFragment");
+                            }
+                        });
+
+                    }
+                } catch (Exception e) {
+                    // Parsing error
+                    Toast.makeText(MainActivity.this, "Error in parsing the data given. ", Toast.LENGTH_SHORT).show();
+                }
+            }
+        }, new Response.ErrorListener() {
+            // If api request fails
+            @Override
+            public void onErrorResponse(VolleyError error) {
+                Toast.makeText(MainActivity.this, "Failed to fetch the coordinates. Please try again.", Toast.LENGTH_SHORT).show();
+            }
+        });
+
+        // Add the JSON request to the queue to execute it.
+        requestQueue.add(jsonObjectRequest);
+    }
+
 
 
 }

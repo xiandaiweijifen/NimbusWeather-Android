@@ -9,6 +9,17 @@ import androidx.appcompat.app.AppCompatActivity;
 
 public class WeatherActivity extends AppCompatActivity {
 
+    String cityName;
+
+    double latitude;
+    double longitude;
+    TextView textCity;
+    TextView textDate;
+    TextView textTemperature;
+    TextView textWeather;
+    TextView textHumidity;
+    TextView textWind;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -25,6 +36,22 @@ public class WeatherActivity extends AppCompatActivity {
             }
         }
 
+        cityName = getIntent().getStringExtra("city");
+        latitude = getIntent().getDoubleExtra("latitude", 0);
+        longitude = getIntent().getDoubleExtra("longitude", 0);
+
+        if(getIntent().getStringExtra("city") != null){
+            textCity = findViewById(R.id.cityname);
+            textCity.setText(cityName);
+        }
+
+
+        // TODO: use weather API to set the text for these values
+        textDate = findViewById(R.id.date); // Need date and time included
+        textTemperature = findViewById(R.id.temperature);
+        textWeather = findViewById(R.id.weather);
+        textHumidity = findViewById(R.id.humidity);
+        textWind = findViewById(R.id.wind);
 
     }
 }
