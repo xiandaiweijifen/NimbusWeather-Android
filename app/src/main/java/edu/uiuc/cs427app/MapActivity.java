@@ -5,19 +5,9 @@ import android.os.Bundle;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.widget.TextView;
-import android.widget.Toast;
-
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.android.volley.RequestQueue;
-import com.android.volley.toolbox.Volley;
-import com.android.volley.Request;
-import com.android.volley.Response;
-import com.android.volley.VolleyError;
-import com.android.volley.toolbox.JsonObjectRequest;
 
-import org.json.JSONArray; // For handling JSON arrays from the API response
-import org.json.JSONObject; // For handling JSON objects from the API response
 
 public class MapActivity extends AppCompatActivity {
     // My Google Maps API key (hidden for security)
@@ -28,10 +18,7 @@ public class MapActivity extends AppCompatActivity {
 
     // Variables to store the latitude, longitude, and city name from the API
     double latitude, longitude;
-    String name;
 
-    // Volley request queue to manage network requests
-    private RequestQueue requestQueue;
 
     // WebView to display the Google Map
     private WebView MapView;
@@ -44,6 +31,8 @@ public class MapActivity extends AppCompatActivity {
         // Getting username and city from detailsActivity.
         String username = getIntent().getStringExtra("username");
         String cityName = getIntent().getStringExtra("city");
+        latitude = 0.0;
+        longitude = 0.0;
 
         // To set title in Action Bar.
         if (getSupportActionBar() != null) {
@@ -73,50 +62,7 @@ public class MapActivity extends AppCompatActivity {
         webSettings.setSupportZoom(true);
         webSettings.setUseWideViewPort(true);
 
-        // Create a new Volley request queue for network requests
-        requestQueue = Volley.newRequestQueue(this);
-
-        // Geocoding api for getting latitude and longitude.
-        String url = "https://geocoding-api.open-meteo.com/v1/search?name=" + cityName + "&count=1&language=en&format=json";
-
-        // Create a JSON request to fetch the city data.
-        JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(Request.Method.GET, url, null, new Response.Listener<JSONObject>() {
-            @Override
-            public void onResponse(JSONObject response) {
-                try {
-                    // Gets results array.
-                    JSONArray res = response.getJSONArray("results");
-                    if (res.length() > 0) {
-                        // Get the first result as a JSON object
-                        JSONObject cityData = res.getJSONObject(0);
-
-                        name = cityData.getString("name");
-                        latitude = cityData.getDouble("latitude");
-                        longitude = cityData.getDouble("longitude");
-
-                        //Setting text in their respective placeholders.
-                        cityView.setText("City: " + name);
-                        latitudeView.setText("Latitude: " + latitude);
-                        longitudeView.setText("Longitude: " + longitude);
-
-                        // Load the map with the fetched coordinates
-                        loadMap(latitude, longitude);
-                    }
-                } catch (Exception e) {
-                    // Parsing error
-                    Toast.makeText(MapActivity.this, "Error in parsing the data given. ", Toast.LENGTH_SHORT).show();
-                }
-            }
-        }, new Response.ErrorListener() {
-//          // If api request fails
-            @Override
-            public void onErrorResponse(VolleyError error) {
-                Toast.makeText(MapActivity.this, "Failed to fetch the coordinates. Please try again.", Toast.LENGTH_SHORT).show();
-            }
-        });
-
-        // Add the JSON request to the queue to execute it.
-        requestQueue.add(jsonObjectRequest);
+        loadMap(latitude,longitude);
     }
 
     // Loading the map with the given latitude and longitude.
