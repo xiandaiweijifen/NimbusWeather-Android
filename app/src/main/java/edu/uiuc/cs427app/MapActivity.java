@@ -6,7 +6,7 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
-
+import android.widget.Toast;
 
 
 public class MapActivity extends AppCompatActivity {
@@ -31,8 +31,19 @@ public class MapActivity extends AppCompatActivity {
         // Getting username and city from detailsActivity.
         String username = getIntent().getStringExtra("username");
         String cityName = getIntent().getStringExtra("city");
-        latitude = 0.0;
-        longitude = 0.0;
+        latitude = getIntent().getDoubleExtra("latitude", 0.0); // Default value if not found
+        longitude = getIntent().getDoubleExtra("longitude", 0.0);
+
+        // If no city is provided, a toast message send to convey to user.
+        if (cityName == null || cityName.trim().isEmpty()) {
+            Toast.makeText(this, "No city provided", Toast.LENGTH_SHORT).show();
+            finish();
+            return;
+        }
+        // check if the latitude & longitude aren't 0. Send toast message if they are.
+        if (latitude == 0.0 && longitude == 0.0) {
+            Toast.makeText(this, "Invalid coordinates for " + cityName, Toast.LENGTH_SHORT).show();
+        }
 
         // To set title in Action Bar.
         if (getSupportActionBar() != null) {
@@ -58,10 +69,16 @@ public class MapActivity extends AppCompatActivity {
 
         // Allow zoom on the map and disable on-screen zoom controls
         webSettings.setBuiltInZoomControls(true);
-        webSettings.setDisplayZoomControls(false);
+        webSettings.setDisplayZoomControls(true);
         webSettings.setSupportZoom(true);
         webSettings.setUseWideViewPort(true);
 
+        // Set the text content for the TextViews to show latitude, longitude and city name.
+        cityView.setText("City: " + cityName);
+        latitudeView.setText("Latitude: " + latitude);
+        longitudeView.setText("Longitude: " + longitude);
+
+        // loading the map with given latitude and longitude.
         loadMap(latitude,longitude);
     }
 
