@@ -19,5 +19,11 @@
     <string name="account_prompt">Don\'t have an account? </string>
     <string name="register_link">Register</string>
 
+    <!-- Weather Activity: getWeatherData()    -->
+    <string name="temperature_format">%.1f°F</string>
+    <string name="humidity_format">%d%%</string>
+    <string name="wind_format">%.1f mph</string>
+    <string name="weather_icon_description">Weather Icon</string>
+
 </resources>
 
