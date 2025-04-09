@@ -70,9 +70,11 @@ public class WeatherActivity extends AppCompatActivity {
         longitude = getIntent().getDoubleExtra("longitude", 0);
         Log.d("WeatherActivity", "Received Intent: city=" + cityName + ", lat=" + latitude + ", lon=" + longitude);
 
-        if (getIntent().getStringExtra("city") != null) {
-            textCity = findViewById(R.id.cityname);
+        textCity = findViewById(R.id.cityname);
+        if (cityName != null && !cityName.isEmpty()) {
             textCity.setText(cityName);
+        } else {
+            textCity.setText("Unknown City"); // Need to also display something to UI
         }
 
         // reference UI elements
@@ -152,9 +154,6 @@ public class WeatherActivity extends AppCompatActivity {
                     try {
                         // 1: Fetch location key, city, and country
                         locationKey = response.getString("Key");
-                        String city = response.getString("EnglishName");
-                        String country = response.getJSONObject("Country").getString("EnglishName");
-                        textCity.setText(city + ", " + country);
 
                         // 2: Use locationKey to get WeatherData
                         fetchWeatherData(locationKey);
