@@ -74,7 +74,7 @@ public class WeatherActivity extends AppCompatActivity {
         if (cityName != null && !cityName.isEmpty()) {
             textCity.setText(cityName);
         } else {
-            textCity.setText("Unknown City"); // Need to also display something to UI
+            textCity.setText("Unknown City"); // Need to always display something to user
         }
 
         // reference UI elements
