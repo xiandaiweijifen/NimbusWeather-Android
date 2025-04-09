@@ -270,6 +270,12 @@ public class MainActivity extends AppCompatActivity implements NewCityDialogFrag
                 Intent intent = new Intent(MainActivity.this, MapActivity.class);
                 intent.putExtra("city", cityName);
                 intent.putExtra("username", username);
+
+                latitudeLongitudePreferences = getSharedPreferences("locationLatitudeLongitude", MODE_PRIVATE);
+                String latitudeLongitude = latitudeLongitudePreferences.getString(cityName, "");
+                intent.putExtra("latitude", Double.parseDouble(latitudeLongitude.split(",")[0]));
+                intent.putExtra("longitude", Double.parseDouble(latitudeLongitude.split(",")[1]));
+
                 startActivity(intent);
             }
         });
