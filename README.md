@@ -91,7 +91,7 @@ Meeting notes: Discuss Milestone 2 submission.
 </br>
 Members present: amen2, ashinde4, cw91, kf20, lyan11, pssingh2, xixiang3
 </br>
-Meeting notes: Explain the overall team progress and a summary of discussion
+Meeting notes: Milestone 3 task breakdown
 </br>
 | NetID          | Progress from last week         | Tasks for next week   |
 | ---------------| --------------------------------| ----------------------|
@@ -110,7 +110,7 @@ Meeting notes: Explain the overall team progress and a summary of discussion
 </br>
 Members present: aak14, amen2, ashinde4, cw91, kf20, lyan11, pssingh2
 </br>
-Meeting notes: Explain the overall team progress and a summary of discussion
+Meeting notes: Milestone 3 wrap up and Milestone 4 breakdown
 </br>
 | NetID          | Progress from last week         | Tasks for next week   |
 | ---------------| --------------------------------| ----------------------|
@@ -127,39 +127,39 @@ Meeting notes: Explain the overall team progress and a summary of discussion
 
 <b>Project Week 6</b>
 </br>
-Members present: List the NetID of the people who attended the meeting
+Members present: aak14, amen2, ashinde4, cw91, kf20, lyan11, pssingh2
 </br>
-Meeting notes: Explain the overall team progress and a summary of discussion
+Meeting notes: Milestone 4 progress check-in and blockers
 </br>
 | NetID          | Progress from last week         | Tasks for next week   |
 | ---------------| --------------------------------| ----------------------|
-|                |                                 |                       |
-|                |                                 |                       |
-|                |                                 |                       |
-|                |                                 |                       |
-|                |                                 |                       |
-|                |                                 |                       |
-|                |                                 |                       |
-|                |                                 |                       |
+| aak14          | Finished everything from last week                  | Work on Milestone 4 tasks mentioned in Google Docs  |
+| amen2          | Finished everything from last week                  | Code review|
+| ashinde4       | Finished everything from last week                 | Work on Milestone 4 tasks mentioned in Google Docs |
+| cw91           | Finished everything from last week                  |  Work on Milestone 4 tasks mentioned in Google Docs  |
+| kf20           | Finished everything from last week                  |  Work on Milestone 4 tasks mentioned in Google Docs  |
+| lyan11         | Finished everything from last week                 | Work on Milestone 4 tasks mentioned in Google Docs  |
+| pssingh2       | Finished everything from last week                  | Code review |
+| xixiang3       | Finished everything from last week                 | Work on Milestone 4 tasks mentioned in Google Docs |
 </br>
 
 
 <b>Project Week 7</b>
 </br>
-Members present: List the NetID of the people who attended the meeting
+Members present: aak14, amen2, ashinde4, cw91, kf20, lyan11, pssingh2, xixiang3
 </br>
-Meeting notes: Explain the overall team progress and a summary of discussion
+Meeting notes: Milestone 4 progress checkin
 </br>
 | NetID          | Progress from last week         | Tasks for next week   |
 | ---------------| --------------------------------| ----------------------|
-|                |                                 |                       |
-|                |                                 |                       |
-|                |                                 |                       |
-|                |                                 |                       |
-|                |                                 |                       |
-|                |                                 |                       |
-|                |                                 |                       |
-|                |                                 |                       |
+| aak14          | Finished Milestone 4              | .gitignore .DSStore file and debug location API failure  |
+| amen2          | Code review             | video and debug location API failure |
+| ashinde4       | Finished  Milestone 4        | support others |
+| cw91           | On track to finishing Milestone 4      |   Follow up on the date for weather data  |
+| kf20           | Finished Milestone 4        | Storing API Keys convo  |
+| lyan11         | On track to finishing Milestone 4     | Work on Milestone 4 tasks mentioned in Google Docs  |
+| pssingh2       | Code review             | Code review and support others|
+| xixiang3       | On track to finishing Milestone 4     | Work on Milestone 4 tasks mentioned in Google Docs debug location API failure |
 </br>
 
 
