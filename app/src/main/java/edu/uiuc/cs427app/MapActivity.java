@@ -7,6 +7,8 @@ import android.webkit.WebView;
 import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 import android.widget.Toast;
+import android.content.SharedPreferences;
+import android.widget.Button;
 
 
 public class MapActivity extends AppCompatActivity {
@@ -25,11 +27,17 @@ public class MapActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+
+        // Set theme based on username
+        String username = getIntent().getStringExtra("username");
+        SharedPreferences themePreferences = getSharedPreferences("colorTheme", MODE_PRIVATE);
+        int selectedTheme = themePreferences.getInt(username, R.style.Theme_MyFirstApp);
+        setTheme(selectedTheme);
+        
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_map);
 
         // Getting username and city from detailsActivity.
-        String username = getIntent().getStringExtra("username");
         String cityName = getIntent().getStringExtra("city");
         latitude = getIntent().getDoubleExtra("latitude", 0.0); // Default value if not found
         longitude = getIntent().getDoubleExtra("longitude", 0.0);
@@ -80,6 +88,12 @@ public class MapActivity extends AppCompatActivity {
 
         // loading the map with given latitude and longitude.
         loadMap(latitude,longitude);
+
+        // Add the Exit button and return to MainActivity
+        Button buttonExit = findViewById(R.id.buttonMapExit);
+        buttonExit.setOnClickListener(view -> {
+            finish();
+        });
     }
 
     // Loading the map with the given latitude and longitude.
