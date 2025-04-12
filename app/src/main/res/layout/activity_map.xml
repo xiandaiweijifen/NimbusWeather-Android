@@ -46,6 +46,12 @@
             android:layout_centerHorizontal="true"
             />
 
+        <Button
+            android:id="@+id/buttonMapExit"
+            android:layout_width="match_parent"
+            android:layout_height="35dp"
+            android:text="EXIT" />
+
 
     </RelativeLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>
