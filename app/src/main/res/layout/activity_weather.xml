@@ -135,4 +135,11 @@
         android:text="Weather Insights"
         android:layout_marginTop="16dp"
         android:layout_gravity="center"/>
+  
+    <Button
+        android:id="@+id/buttonExit"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="EXIT" />
 </LinearLayout>
+

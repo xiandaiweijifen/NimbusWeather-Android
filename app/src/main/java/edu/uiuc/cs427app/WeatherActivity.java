@@ -5,6 +5,7 @@ import android.graphics.Typeface;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.TextView;
+import android.content.SharedPreferences;
 
 // Utilities: api errors
 import android.util.Log;
@@ -52,11 +53,19 @@ public class WeatherActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+
+        // Set theme based on username
+        String username = getIntent().getStringExtra("username");
+        
+        SharedPreferences themePreferences = getSharedPreferences("colorTheme", MODE_PRIVATE);
+        int selectedTheme = themePreferences.getInt(username, R.style.Theme_MyFirstApp);
+        
+        setTheme(selectedTheme);
+        
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_weather);
 
         // Retrieve the username from the Intent and update the title accordingly
-        String username = getIntent().getStringExtra("username");
         if (getSupportActionBar() != null) {
             if (username != null && !username.isEmpty()) {
                 getSupportActionBar().setTitle("Team 32 - " + username);
@@ -92,6 +101,7 @@ public class WeatherActivity extends AppCompatActivity {
         requestQueue = Volley.newRequestQueue(this);
         fetchLocationKey();
 
+
         // Leads to the Weather Insights page
         Button btnWeatherInsights = findViewById(R.id.btnWeatherInsights);
         btnWeatherInsights.setOnClickListener(v -> {
@@ -103,6 +113,11 @@ public class WeatherActivity extends AppCompatActivity {
             Intent intent = new Intent(WeatherActivity.this, WeatherInsightsActivity.class);
             intent.putExtra("weatherInfo", weatherInfo);
             startActivity(intent);
+
+        // Add the Exit button and return to MainActivity
+        Button buttonExit = findViewById(R.id.buttonExit);
+        buttonExit.setOnClickListener(view -> {
+            finish();
         });
     }
 
