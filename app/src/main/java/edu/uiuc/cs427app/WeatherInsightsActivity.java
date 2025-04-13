@@ -2,6 +2,7 @@ package edu.uiuc.cs427app;
 
 import android.os.Bundle;
 import android.view.View;
+import android.webkit.WebView;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
@@ -24,6 +25,8 @@ public class WeatherInsightsActivity extends AppCompatActivity {
     // the key is in gradle.properties,
     // and build.gradle lets the app put it into BuildConfig during Build
     private String GEMINI_API_KEY = BuildConfig.GEMINI_API_KEY;
+
+    private final String GEMINI_URL_PREFIX = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=";
 
     private String weatherInfo;
     private RequestQueue requestQueue;
@@ -61,7 +64,7 @@ public class WeatherInsightsActivity extends AppCompatActivity {
                 + "Examples: (1) What should I wear today? (2) What should I prepare for an outdoor event today? "
                 + "Just print the 3 questions, separated by '|', and nothing else.";
 
-        String url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=" + GEMINI_API_KEY;
+        String url = GEMINI_URL_PREFIX + GEMINI_API_KEY;
 
         // based on the REST example on Gemini API website
         // create a request JSON
@@ -94,7 +97,6 @@ public class WeatherInsightsActivity extends AppCompatActivity {
                             JSONObject candidate = candidates.getJSONObject(0);
                             JSONObject content = candidate.getJSONObject("content");
                             JSONArray parts = content.getJSONArray("parts");
-                            Toast.makeText(this, parts.toString(), Toast.LENGTH_SHORT).show();
                             if (parts.length() > 0) {
                                 // Grab the generated text.
                                 String generatedText = parts.getJSONObject(0).getString("text");
@@ -105,7 +107,7 @@ public class WeatherInsightsActivity extends AppCompatActivity {
                                     if (!trimmedQuestion.isEmpty()) {
                                         Button btnQuestion = new Button(this);
                                         btnQuestion.setText(trimmedQuestion);
-                                        //btnQuestion.setOnClickListener(v -> generateAnswer(trimmedQuestion));
+                                        btnQuestion.setOnClickListener(v -> GeminiAnswerQuestions(trimmedQuestion));
                                         questionsContainer.addView(btnQuestion);
                                     }
                                 }
@@ -120,6 +122,57 @@ public class WeatherInsightsActivity extends AppCompatActivity {
                     progressBar.setVisibility(View.GONE);
                     error.printStackTrace();
                     Toast.makeText(this, "Error generating questions: " + error.toString(), Toast.LENGTH_LONG).show();
+                }) {
+        };
+
+        requestQueue.add(request);
+    }
+
+    // Call the Gemini API to answer a specific generated questions
+    private void GeminiAnswerQuestions(String question) {
+        String prompt = "Based on the weather information: " + weatherInfo
+                + ", answer the following question in detail: " + question;
+
+        // Build JSON requestBody similar to GeminiCreateQuestions, but with our answer prompt.
+        JSONObject requestBody = new JSONObject();
+        try {
+            JSONArray contentsArray = new JSONArray();
+            JSONObject contentObject = new JSONObject();
+            JSONArray partsArray = new JSONArray();
+            JSONObject partObject = new JSONObject();
+            partObject.put("text", prompt);
+            partsArray.put(partObject);
+            contentObject.put("parts", partsArray);
+            contentsArray.put(contentObject);
+            requestBody.put("contents", contentsArray);
+        } catch (JSONException e) {
+            e.printStackTrace();
+            Toast.makeText(this, "Error creating JSON requestBody for answer", Toast.LENGTH_LONG).show();
+        }
+
+        progressBar.setVisibility(View.VISIBLE);
+
+        String url = GEMINI_URL_PREFIX + GEMINI_API_KEY;
+
+        JsonObjectRequest request = new JsonObjectRequest(Request.Method.POST, url, requestBody,
+                response -> {
+                    progressBar.setVisibility(View.GONE);
+                    try {
+                        JSONArray candidates = response.getJSONArray("candidates");
+                        JSONObject candidate = candidates.getJSONObject(0);
+                        JSONObject content = candidate.getJSONObject("content");
+                        JSONArray parts = content.getJSONArray("parts");
+                        String answer = parts.getJSONObject(0).getString("text");
+                        answerText.setText(answer.trim());
+                    } catch (JSONException e) {
+                        e.printStackTrace();
+                        Toast.makeText(this, "Bug when parsing answer", Toast.LENGTH_SHORT).show();
+                    }
+                },
+                error -> {
+                    progressBar.setVisibility(View.GONE);
+                    error.printStackTrace();
+                    Toast.makeText(this, "Error generating answer: " + error.toString(), Toast.LENGTH_LONG).show();
                 }) {
         };
 
