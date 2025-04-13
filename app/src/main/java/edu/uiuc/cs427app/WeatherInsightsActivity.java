@@ -68,6 +68,7 @@ public class WeatherInsightsActivity extends AppCompatActivity {
 
         // based on the REST example on Gemini API website
         // create a request JSON
+        // which looks like {"contents": [{"parts": [{"text": "Explain how AI works in a few words"}]}]}
         JSONObject requestBody = new JSONObject();
         try {
             JSONArray contentsArray = new JSONArray();
@@ -91,7 +92,21 @@ public class WeatherInsightsActivity extends AppCompatActivity {
                 response -> {
                     progressBar.setVisibility(View.GONE);
                     try {
-                        // The response is expected to include a "candidates" array.
+                        // The response from Gemini API is like:
+                        //{"candidates":
+                        //  [{"content":
+                        //      {"parts":
+                        //          [{"text":
+                        //              "Is it likely to rain today? | Is it a good day for a picnic in the park? I Will I need a jacket or sweater if I'm going to be outside for a few hours?\n"}],
+                        //       "role":"model"},
+                        //    "finishReason":"STOP",
+                        //    "avgLogprobs":-0.2263611838931129,
+                        //    "usageMetadata":{"promptTokenCount":90,"candidatesTokenCount":42},
+                        //    "totalTokenCount":132,
+                        //    "promptTokensDetails":[{"modality":"TEXT","tokenCount":90}],
+                        // "candidatesTokensDetails":[{"modality":"TEXT","tokenCount":42}]},
+                        // "modelVersion":"gemini-2.0-flash"}
+                        // Note that I use the prompt to let "text" contain only 3 questions separated by '|'
                         JSONArray candidates = response.getJSONArray("candidates");
                         if (candidates.length() > 0) {
                             JSONObject candidate = candidates.getJSONObject(0);
@@ -134,6 +149,7 @@ public class WeatherInsightsActivity extends AppCompatActivity {
                 + ", answer the following question in detail: " + question;
 
         // Build JSON requestBody similar to GeminiCreateQuestions, but with our answer prompt.
+        // see the similar part in GeminiCreateQuestions to learn why
         JSONObject requestBody = new JSONObject();
         try {
             JSONArray contentsArray = new JSONArray();
@@ -154,6 +170,7 @@ public class WeatherInsightsActivity extends AppCompatActivity {
 
         String url = GEMINI_URL_PREFIX + GEMINI_API_KEY;
 
+        // see the similar part in GeminiCreateQuestions to learn why
         JsonObjectRequest request = new JsonObjectRequest(Request.Method.POST, url, requestBody,
                 response -> {
                     progressBar.setVisibility(View.GONE);
