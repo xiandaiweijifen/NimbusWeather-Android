@@ -89,22 +89,23 @@ public class WeatherInsightsActivity extends AppCompatActivity {
                     progressBar.setVisibility(View.GONE);
                     try {
                         // The response is expected to include a "candidates" array.
-                        Toast.makeText(this, response.toString(), Toast.LENGTH_LONG).show();
                         JSONArray candidates = response.getJSONArray("candidates");
                         if (candidates.length() > 0) {
                             JSONObject candidate = candidates.getJSONObject(0);
-                            JSONObject output = candidate.getJSONObject("output");
-                            JSONArray parts = output.getJSONArray("parts");
+                            JSONObject content = candidate.getJSONObject("content");
+                            JSONArray parts = content.getJSONArray("parts");
+                            Toast.makeText(this, parts.toString(), Toast.LENGTH_SHORT).show();
                             if (parts.length() > 0) {
                                 // Grab the generated text.
                                 String generatedText = parts.getJSONObject(0).getString("text");
                                 // Suppose the text includes multiple questions separated by newline characters.
-                                String[] questions = generatedText.split("\n");
+                                String[] questions = generatedText.split("\\|");
                                 for (String question : questions) {
-                                    if (!question.trim().isEmpty()) {
+                                    final String trimmedQuestion = question.trim();
+                                    if (!trimmedQuestion.isEmpty()) {
                                         Button btnQuestion = new Button(this);
-                                        btnQuestion.setText(question.trim());
-                                        // Optionally, add an onClickListener here to perform further actions.
+                                        btnQuestion.setText(trimmedQuestion);
+                                        //btnQuestion.setOnClickListener(v -> generateAnswer(trimmedQuestion));
                                         questionsContainer.addView(btnQuestion);
                                     }
                                 }
@@ -117,22 +118,9 @@ public class WeatherInsightsActivity extends AppCompatActivity {
                 },
                 error -> {
                     progressBar.setVisibility(View.GONE);
-                    // Optionally log error details
-                    if (error.networkResponse != null && error.networkResponse.data != null) {
-                        String errorDetails = new String(error.networkResponse.data);
-                        android.util.Log.e("GeminiRequest", "Error Code: " + error.networkResponse.statusCode +
-                                " Response: " + errorDetails);
-                    }
                     error.printStackTrace();
-                    Toast.makeText(this, "Error: " + error.toString(), Toast.LENGTH_LONG).show();
+                    Toast.makeText(this, "Error generating questions: " + error.toString(), Toast.LENGTH_LONG).show();
                 }) {
-            @Override
-            public java.util.Map<String, String> getHeaders() {
-                java.util.HashMap<String, String> headers = new java.util.HashMap<>();
-                // Set the content type for JSON.
-                headers.put("Content-Type", "application/json");
-                return headers;
-            }
         };
 
         requestQueue.add(request);
