@@ -54,17 +54,28 @@ public class WeatherInsightsActivity extends AppCompatActivity {
     }
 
     // uses Gemini to dynamically generate two relevant questions about the weather
+    // based on the REST example on Gemini API website
     private void GeminiCreateQuestions() {
         String prompt = "The city's weather is: " + weatherInfo + ". "
-                + "Generate 2 to 4 context-specific questions that a user might want to ask. "
-                + "Examples: (1) What should I wear today? (2) What should I prepare for an outdoor event today?";
+                + "Generate 3 context-specific questions that a user might want to ask. "
+                + "Examples: (1) What should I wear today? (2) What should I prepare for an outdoor event today? "
+                + "Just print the 3 questions, separated by '|', and nothing else.";
 
-        String url = "https://api.gemini.com/generateQuestions?apikey=" + GEMINI_API_KEY;
+        String url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=" + GEMINI_API_KEY;
 
-        // GEMINI API seems to need a JSON
-        JSONObject promptJSON = new JSONObject();
+        // based on the REST example on Gemini API website
+        // create a request JSON
+        JSONObject requestBody = new JSONObject();
         try {
-            promptJSON.put("prompt", prompt);
+            JSONArray contentsArray = new JSONArray();
+            JSONObject contentObject = new JSONObject();
+            JSONArray partsArray = new JSONArray();
+            JSONObject partObject = new JSONObject();
+            partObject.put("text", prompt);
+            partsArray.put(partObject);
+            contentObject.put("parts", partsArray);
+            contentsArray.put(contentObject);
+            requestBody.put("contents", contentsArray);
         } catch (JSONException e) {
             e.printStackTrace();
         }
@@ -72,30 +83,57 @@ public class WeatherInsightsActivity extends AppCompatActivity {
         // it is invisible by default, make it visible now
         progressBar.setVisibility(View.VISIBLE);
 
-        // call Gemini API
-        JsonObjectRequest request = new JsonObjectRequest(Request.Method.POST, url, promptJSON,
+        // Create a Volley JsonObjectRequest
+        JsonObjectRequest request = new JsonObjectRequest(Request.Method.POST, url, requestBody,
                 response -> {
                     progressBar.setVisibility(View.GONE);
                     try {
-                        // assume the API returns a JSON array under "questions" (not sure if this is true yet)
-                        JSONArray questions = response.getJSONArray("questions");
-                        // now create the buttons for eaach question dynamically
-                        for (int i = 0; i < questions.length(); i++) {
-                            String question = questions.getString(i);
-                            Button btnQuestion = new Button(this);
-                            btnQuestion.setText(question);
-
-                            questionsContainer.addView(btnQuestion);
+                        // The response is expected to include a "candidates" array.
+                        Toast.makeText(this, response.toString(), Toast.LENGTH_LONG).show();
+                        JSONArray candidates = response.getJSONArray("candidates");
+                        if (candidates.length() > 0) {
+                            JSONObject candidate = candidates.getJSONObject(0);
+                            JSONObject output = candidate.getJSONObject("output");
+                            JSONArray parts = output.getJSONArray("parts");
+                            if (parts.length() > 0) {
+                                // Grab the generated text.
+                                String generatedText = parts.getJSONObject(0).getString("text");
+                                // Suppose the text includes multiple questions separated by newline characters.
+                                String[] questions = generatedText.split("\n");
+                                for (String question : questions) {
+                                    if (!question.trim().isEmpty()) {
+                                        Button btnQuestion = new Button(this);
+                                        btnQuestion.setText(question.trim());
+                                        // Optionally, add an onClickListener here to perform further actions.
+                                        questionsContainer.addView(btnQuestion);
+                                    }
+                                }
+                            }
                         }
-                    } catch (Exception e) {
+                    } catch (JSONException e) {
                         e.printStackTrace();
-                        Toast.makeText(this, "Bug when parsing created question", Toast.LENGTH_LONG).show();
+                        Toast.makeText(this, "Error parsing generated questions.", Toast.LENGTH_LONG).show();
                     }
-                }, error -> {
+                },
+                error -> {
                     progressBar.setVisibility(View.GONE);
+                    // Optionally log error details
+                    if (error.networkResponse != null && error.networkResponse.data != null) {
+                        String errorDetails = new String(error.networkResponse.data);
+                        android.util.Log.e("GeminiRequest", "Error Code: " + error.networkResponse.statusCode +
+                                " Response: " + errorDetails);
+                    }
                     error.printStackTrace();
-                    Toast.makeText(this, "failed to create questions", Toast.LENGTH_LONG).show();
-                });
+                    Toast.makeText(this, "Error: " + error.toString(), Toast.LENGTH_LONG).show();
+                }) {
+            @Override
+            public java.util.Map<String, String> getHeaders() {
+                java.util.HashMap<String, String> headers = new java.util.HashMap<>();
+                // Set the content type for JSON.
+                headers.put("Content-Type", "application/json");
+                return headers;
+            }
+        };
 
         requestQueue.add(request);
     }
