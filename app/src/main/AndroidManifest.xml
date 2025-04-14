@@ -51,6 +51,9 @@
         <activity
             android:name=".WeatherActivity"
             android:exported="true" />
+        <activity
+            android:name=".WeatherInsightsActivity"
+            android:exported="true"/>
     </application>
 
 </manifest>
