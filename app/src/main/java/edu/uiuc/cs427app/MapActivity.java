@@ -13,7 +13,7 @@ import android.widget.Button;
 
 public class MapActivity extends AppCompatActivity {
     // My Google Maps API key (hidden for security)
-    String GOOGLE_MAPS_API_KEY = "AIzaSyAQc2wjvZIERD6kVI3CVgaGqnB191DWGbc";
+    private static final String GOOGLE_MAPS_API_KEY = BuildConfig.MAPS_API_KEY;
 
     // Declared TextViews to show the city name, latitude, and longitude on the screen
     private TextView latitudeView, longitudeView, cityView;
