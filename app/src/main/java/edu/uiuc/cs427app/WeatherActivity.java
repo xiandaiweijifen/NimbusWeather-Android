@@ -105,14 +105,15 @@ public class WeatherActivity extends AppCompatActivity {
         // Leads to the Weather Insights page
         Button btnWeatherInsights = findViewById(R.id.btnWeatherInsights);
         btnWeatherInsights.setOnClickListener(v -> {
-            // build a String summarizing the weather info (will be used by the LLM)
-            String weatherInfo = "Temperature: " + textTemperature.getText()
-                    + ", Weather: " + textWeather.getText()
-                    + ", Humidity: " + textHumidity.getText()
-                    + ", Wind: " + textWind.getText();
-            Intent intent = new Intent(WeatherActivity.this, WeatherInsightsActivity.class);
-            intent.putExtra("weatherInfo", weatherInfo);
-            startActivity(intent);
+                    // build a String summarizing the weather info (will be used by the LLM)
+                    String weatherInfo = "Temperature: " + textTemperature.getText()
+                            + ", Weather: " + textWeather.getText()
+                            + ", Humidity: " + textHumidity.getText()
+                            + ", Wind: " + textWind.getText();
+                    Intent intent = new Intent(WeatherActivity.this, WeatherInsightsActivity.class);
+                    intent.putExtra("weatherInfo", weatherInfo);
+                    startActivity(intent);
+        });
 
         // Add the Exit button and return to MainActivity
         Button buttonExit = findViewById(R.id.buttonExit);
