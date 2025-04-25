@@ -184,20 +184,20 @@ Meeting notes: Milestone 5 task breakdown.
 
 <b>Project Week 9</b>
 </br>
-Members present: List the NetID of the people who attended the meeting
+Members present: aak14, amen2, ashinde4, cw91, kf20, lyan11, pssingh2, xixiang3
 </br>
-Meeting notes: Explain the overall team progress and a summary of discussion
+Meeting notes: Milestone 5 check-in.
 </br>
 | NetID          | Progress from last week         | Tasks for next week   |
 | ---------------| --------------------------------| ----------------------|
-|                |                                 |                       |
-|                |                                 |                       |
-|                |                                 |                       |
-|                |                                 |                       |
-|                |                                 |                       |
-|                |                                 |                       |
-|                |                                 |                       |
-|                |                                 |                       |
+| aak14          | Finished Milestone 4              | Continue Milestone 5  |
+| amen2          | Finished Milestone 4              | Continue Milestone 5 |
+| ashinde4       | Finished Milestone 4        | Continue Milestone 5 |
+| cw91           | Finished Milestone 4     |   Continue Milestone 5 |
+| kf20           | Finished Milestone 4        | Continue Milestone 5  |
+| lyan11         | Finished Milestone 4    | Continue Milestone 5  |
+| pssingh2       | Finished Milestone 4   | Continue Milestone 5 |
+| xixiang3       | Finished Milestone 4     | Continue Milestone 5 |
 </br>
 
 
