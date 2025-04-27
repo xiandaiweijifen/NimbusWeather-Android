@@ -100,7 +100,7 @@ public class MainActivity extends AppCompatActivity implements NewCityDialogFrag
         // Get user saved locations
         locationPreferences = getSharedPreferences("userLocations", MODE_PRIVATE);
         String stringLocations = locationPreferences.getString(username, "");
-        if(!stringLocations.equals("")){
+        if((username!= null) && (!stringLocations.equals(""))){
             String[] locations = stringLocations.split("#");
             savedLocations = new ArrayList<String>(Arrays.asList(locations));
         }
@@ -194,24 +194,30 @@ public class MainActivity extends AppCompatActivity implements NewCityDialogFrag
     // User clicks confirm in dialog for select locations -> specific location is added
     public void onSelectLocationDialogPositiveClick(DialogFragment dialog, String cityName){
 
-        // Save new cityName
-        savedLocations.add(cityName);
-        String locationString = String.join("#", savedLocations);
-        locationPreferences = getSharedPreferences("userLocations", MODE_PRIVATE);
-        SharedPreferences.Editor editor = locationPreferences.edit();
-        editor.putString(username, locationString);
-        editor.apply();
+        // Check if city already saved
+        if(savedLocations.contains(cityName)){
+            Toast.makeText(MainActivity.this, "City already saved.", Toast.LENGTH_SHORT).show();
+        }
+        else {
+            // Save new cityName
+            savedLocations.add(cityName);
+            String locationString = String.join("#", savedLocations);
+            locationPreferences = getSharedPreferences("userLocations", MODE_PRIVATE);
+            SharedPreferences.Editor editor = locationPreferences.edit();
+            editor.putString(username, locationString);
+            editor.apply();
 
-        // Save latitude and longitude
-        latitudeLongitudePreferences = getSharedPreferences("locationLatitudeLongitude", MODE_PRIVATE);
-        SharedPreferences.Editor latlongeditor = latitudeLongitudePreferences.edit();
-        String latitude = cityMatchesCoordinates.get(cityName).split(",")[0];
-        String longitude = cityMatchesCoordinates.get(cityName).split(",")[1];
-        latlongeditor.putString(cityName,latitude + "," + longitude);
-        latlongeditor.apply();
+            // Save latitude and longitude
+            latitudeLongitudePreferences = getSharedPreferences("locationLatitudeLongitude", MODE_PRIVATE);
+            SharedPreferences.Editor latlongeditor = latitudeLongitudePreferences.edit();
+            String latitude = cityMatchesCoordinates.get(cityName).split(",")[0];
+            String longitude = cityMatchesCoordinates.get(cityName).split(",")[1];
+            latlongeditor.putString(cityName, latitude + "," + longitude);
+            latlongeditor.apply();
 
-        LinearLayout newLocation = createLocationRow(cityName);
-        locationContainer.addView(newLocation);
+            LinearLayout newLocation = createLocationRow(cityName);
+            locationContainer.addView(newLocation);
+        }
 
     }
 
