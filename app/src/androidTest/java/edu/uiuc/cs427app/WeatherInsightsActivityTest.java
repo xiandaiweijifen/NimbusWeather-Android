@@ -19,8 +19,8 @@ import org.junit.runner.RunWith;
 
 import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.action.ViewActions.click;
-import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
+import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static androidx.test.espresso.matcher.ViewMatchers.withText;
 import static org.hamcrest.Matchers.not;
 import static org.hamcrest.Matchers.isEmptyString;
@@ -29,7 +29,6 @@ import static org.hamcrest.Matchers.isEmptyString;
 public class WeatherInsightsActivityTest {
 
     private ActivityScenario<WeatherInsightsActivity> scenario;
-    // Wait time, adjust based on network conditions
     private static final long WAIT_MS = 5000;
 
     @Before
@@ -51,13 +50,13 @@ public class WeatherInsightsActivityTest {
         Thread.sleep(WAIT_MS);
         // Verify the container has at least one Button child
         onView(withId(R.id.questions_container))
-                .check(matches(hasChildOfType(Button.class)));
+                .check(matches(hasButtonChild()));
     }
 
     @Test
     public void testClickFirstQuestionShowsAnswer() throws InterruptedException {
         Thread.sleep(WAIT_MS);
-        // Click the first button (index 0)
+        // Click the first question button (index 0)
         onView(childAtPosition(withId(R.id.questions_container), 0))
                 .perform(click());
         Thread.sleep(WAIT_MS);
@@ -69,7 +68,7 @@ public class WeatherInsightsActivityTest {
     @Test
     public void testClickSecondQuestionShowsAnswer() throws InterruptedException {
         Thread.sleep(WAIT_MS);
-        // Click the second button (index 1)
+        // Click the second question button (index 1)
         onView(childAtPosition(withId(R.id.questions_container), 1))
                 .perform(click());
         Thread.sleep(WAIT_MS);
@@ -80,7 +79,7 @@ public class WeatherInsightsActivityTest {
     @Test
     public void testClickThirdQuestionShowsAnswer() throws InterruptedException {
         Thread.sleep(WAIT_MS);
-        // Click the third button (index 2)
+        // Click the third question button (index 2)
         onView(childAtPosition(withId(R.id.questions_container), 2))
                 .perform(click());
         Thread.sleep(WAIT_MS);
@@ -88,17 +87,17 @@ public class WeatherInsightsActivityTest {
                 .check(matches(not(withText(isEmptyString()))));
     }
 
-    // Matcher: verify ViewGroup has at least one child of the specified type
-    private static Matcher<View> hasChildOfType(final Class<?> cls) {
+    // Matcher: verify ViewGroup has at least one Button child
+    private static Matcher<View> hasButtonChild() {
         return new BoundedMatcher<View, ViewGroup>(ViewGroup.class) {
             @Override
             public void describeTo(Description description) {
-                description.appendText("has at least one child of type " + cls.getSimpleName());
+                description.appendText("has at least one Button child");
             }
             @Override
             protected boolean matchesSafely(ViewGroup parent) {
                 for (int i = 0; i < parent.getChildCount(); i++) {
-                    if (cls.isInstance(parent.getChildAt(i))) {
+                    if (parent.getChildAt(i) instanceof Button) {
                         return true;
                     }
                 }
