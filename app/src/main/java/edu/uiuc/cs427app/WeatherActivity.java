@@ -51,6 +51,9 @@ public class WeatherActivity extends AppCompatActivity {
     private TextView weatherIcon;
     private boolean isFontLoaded = false;
 
+    // added a json object for last weather data
+    private JSONObject LastWeatherData;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
 
@@ -211,7 +214,7 @@ public class WeatherActivity extends AppCompatActivity {
                     try {
                         // Parse as a JSONArray; response is array w/one JSONObject
                         JSONObject weatherData = response.getJSONObject(0);
-
+                        LastWeatherData = weatherData;
                         // Parse and format date/time
                         String dateTimeStr = weatherData.getString("LocalObservationDateTime");
                         SimpleDateFormat isoFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ssXXX", Locale.getDefault());
@@ -257,13 +260,18 @@ public class WeatherActivity extends AppCompatActivity {
         requestQueue.add(request);
     }
 
+    // getter function for LastWeather data for Weather Activity Test
+    public JSONObject getLastWeatherData(){
+        return LastWeatherData;
+    }
+
     /*
         Weather icons:
             can't get icons from AccuWeather, so map descriptions to Unicode chars
             https://developer.accuweather.com/weather-icons
             https://erikflowers.github.io/weather-icons/
     */
-    private String getWeatherIcon(int iconId) {
+    public String getWeatherIcon(int iconId) {
         switch (iconId) {
             case 1: return "\uf00d"; // Accuweather: Sunny Erickflowers: (wi-day-sunny)
             case 2: return "\uf00c"; // Mostly Sunny (wi-day-sunny-overcast)
