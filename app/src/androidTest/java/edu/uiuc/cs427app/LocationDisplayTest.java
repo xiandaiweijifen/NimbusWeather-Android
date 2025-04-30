@@ -1,6 +1,6 @@
 package edu.uiuc.cs427app;
 
-// Expresso and Android testing
+// Espresso and Android testing
 import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
@@ -14,11 +14,11 @@ import androidx.test.platform.app.InstrumentationRegistry;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 
-// instrument tests on device emulator
+// run Espresso instrumented tests on device emulator
 @RunWith(AndroidJUnit4.class)
 public class LocationDisplayTest {
 
-    // use intent to launch MapActivity with city data for Chicago/Champaign
+    // use intent to launch MapActivity w/location data
     private Intent getIntentForCity(String city, double latitude, double longitude) {
         Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
         Intent intent = new Intent(context, MapActivity.class);
@@ -28,6 +28,7 @@ public class LocationDisplayTest {
         return intent;
     }
 
+    // test 1: Chicago location data
     @Test
     public void testChicagoLocationDisplay() {
         Intent chicagoIntent = getIntentForCity("Chicago", 41.8781, -87.6298);
@@ -38,6 +39,7 @@ public class LocationDisplayTest {
         }
     }
 
+    // test 2: Champaign location data
     @Test
     public void testChampaignLocationDisplay() {
         Intent champaignIntent = getIntentForCity("Champaign", 40.1164, -88.2434);
