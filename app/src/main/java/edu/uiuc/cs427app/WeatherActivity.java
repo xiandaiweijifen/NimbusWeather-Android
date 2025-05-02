@@ -184,11 +184,12 @@ public class WeatherActivity extends AppCompatActivity {
                 response -> {
                     Log.d("WeatherActivity", "Locations API Response: " + response.toString());
                     try {
-                        // 1: Fetch location key, city, and country
+                        // 1: Fetch location key (city, and country) and time zone
                         locationKey = response.getString("Key");
+                        String timeZone = response.getJSONObject("TimeZone").getString("Name");
 
                         // 2: Use locationKey to get WeatherData
-                        fetchWeatherData(locationKey);
+                        fetchWeatherData(locationKey, timeZone);
                     } catch (Exception e) {
                         Log.e("WeatherActivity", "Error parsing location response", e);
                         Toast.makeText(this, "Error parsing location", Toast.LENGTH_SHORT).show();
@@ -200,8 +201,8 @@ public class WeatherActivity extends AppCompatActivity {
         requestQueue.add(request);
     }
 
-    // Fetch weather data
-    private void fetchWeatherData(String locationKey) {
+    // Fetch weather data, updated to accept time zone
+    private void fetchWeatherData(String locationKey, String timeZone) {
         // Access API
         String url = "https://dataservice.accuweather.com/currentconditions/v1/" + locationKey +
                 "?apikey=" + ACCUWEATHER_API_KEY + "&details=true";
@@ -218,10 +219,11 @@ public class WeatherActivity extends AppCompatActivity {
                         // Parse and format date/time
                         String dateTimeStr = weatherData.getString("LocalObservationDateTime");
                         SimpleDateFormat isoFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ssXXX", Locale.getDefault());
-                        isoFormat.setTimeZone(TimeZone.getTimeZone("UTC"));
                         Date date = isoFormat.parse(dateTimeStr);
+
+                        // Format date using time zone
                         SimpleDateFormat displayFormat = new SimpleDateFormat("MMMM d, yyyy h:mm a", Locale.getDefault());
-                        displayFormat.setTimeZone(TimeZone.getDefault()); // Convert to local timezone
+                        displayFormat.setTimeZone(TimeZone.getTimeZone(timeZone));
                         String formattedDateTime = displayFormat.format(date);
 
                         // Bind data to UI elements (using Imperial units)
