@@ -12,5 +12,17 @@ import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.platform.app.InstrumentationRegistry;
 import org.junit.Test;
 import org.junit.runner.RunWith;
+
+// run Espresso instrumented tests on device emulator
+@RunWith(AndroidJUnit4.class)
 public class LocationMockingTest {
+    // use intent to launch MapActivity w/location data
+    private Intent getIntentForCity(String city, double latitude, double longitude) {
+        Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
+        Intent intent = new Intent(context, MapActivity.class);
+        intent.putExtra("city", city);
+        intent.putExtra("latitude", latitude);
+        intent.putExtra("longitude", longitude);
+        return intent;
+    }
 }
