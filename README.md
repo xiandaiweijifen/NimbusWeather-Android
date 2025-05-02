@@ -203,20 +203,20 @@ Meeting notes: Milestone 5 check-in.
 
 <b>Project Week 10</b>
 </br>
-Members present: List the NetID of the people who attended the meeting
+Members present: aak14, amen2, ashinde4, cw91, kf20, pssingh2, xixiang3
 </br>
-Meeting notes: Explain the overall team progress and a summary of discussion
+Meeting notes: Milestone 5 check-in.
 </br>
 | NetID          | Progress from last week         | Tasks for next week   |
 | ---------------| --------------------------------| ----------------------|
-|                |                                 |                       |
-|                |                                 |                       |
-|                |                                 |                       |
-|                |                                 |                       |
-|                |                                 |                       |
-|                |                                 |                       |
-|                |                                 |                       |
-|                |                                 |                       |
+| aak14          | Continue Milestone 5              | Finished Milestone 5  |
+| amen2          | Continue Milestone 5            | Finished Milestone 5 |
+| ashinde4       | Continue Milestone 5         | Finished Milestone 5 |
+| cw91           | Continue Milestone 5    |   Continue Milestone 5 |
+| kf20           | Continue Milestone 5        | Finished Milestone 5  |
+| lyan11         | Continue Milestone 5     | Finished Milestone 5  |
+| pssingh2       | Continue Milestone 5   | Finished Milestone 5 |
+| xixiang3       | Continue Milestone 5     | Continue Milestone 5 |
 </br>
 
 
