@@ -16,6 +16,7 @@ import android.widget.Toast;
 
 import androidx.test.core.app.ActivityScenario;
 import androidx.test.espresso.intent.Intents;
+import androidx.test.espresso.intent.VerificationModes;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import static org.junit.Assert.assertEquals;
 import androidx.test.platform.app.InstrumentationRegistry;
@@ -24,6 +25,8 @@ import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
+
+import static androidx.test.espresso.intent.VerificationModes.times;
 
 
 @RunWith(AndroidJUnit4.class)
@@ -88,7 +91,7 @@ public class LogOffTest {
         Thread.sleep(2000);
 
         // To check if the username is the displayed correctly
-        intended(hasComponent(LoginActivity.class.getName()));
+        intended(hasComponent(LoginActivity.class.getName()), times(2));
         onView(withId(R.id.editTextUsername)).check(matches(isDisplayed()));
 
         // ensuring the account created is still present after logging out.
