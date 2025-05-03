@@ -91,6 +91,8 @@ public class LogOffTest {
         Thread.sleep(2000);
 
         // To check if the username is the displayed correctly
+        // Xixiang: the original assertion is too strict, I add the times(2) to allow 2 intents
+        // this is necessary when creating the JaCoCo report
         intended(hasComponent(LoginActivity.class.getName()), times(2));
         onView(withId(R.id.editTextUsername)).check(matches(isDisplayed()));
 

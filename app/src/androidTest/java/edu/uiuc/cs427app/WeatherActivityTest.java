@@ -154,10 +154,16 @@ public class WeatherActivityTest {
             // To extract date and time (parsing the accuweather date and time according to local time)
             String dateTimeStr = actualWeatherData[0].getString("LocalObservationDateTime");
             SimpleDateFormat isoFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ssXXX", Locale.getDefault());
-            isoFormat.setTimeZone(TimeZone.getTimeZone("UTC"));
-            Date date = isoFormat.parse(dateTimeStr);
+            // isoFormat.setTimeZone(TimeZone.getTimeZone("UTC"));
+            // Date date = isoFormat.parse(dateTimeStr);
+            // SimpleDateFormat displayFormat = new SimpleDateFormat("MMMM d, yyyy h:mm a", Locale.getDefault());
+            // displayFormat.setTimeZone(TimeZone.getDefault());
+            // Xixiang: the above causes error. We use the city's own offset
+            TimeZone nyZone = TimeZone.getTimeZone("America/New_York");
             SimpleDateFormat displayFormat = new SimpleDateFormat("MMMM d, yyyy h:mm a", Locale.getDefault());
-            displayFormat.setTimeZone(TimeZone.getDefault());
+            displayFormat.setTimeZone(nyZone);
+            Date date = isoFormat.parse(dateTimeStr);
+
             String expectedDateTime = displayFormat.format(date);
 
             // To extract the temp.

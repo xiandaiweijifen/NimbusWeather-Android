@@ -22,7 +22,7 @@ android {
 
     buildTypes {
         debug {
-            testCoverageEnabled true
+            testCoverageEnabled true    // for this Gradle version
         }
         release {
             minifyEnabled false
@@ -56,11 +56,16 @@ dependencies {
 
 task jacocoTestReport(
         type: JacocoReport,
+        // let Gradle run this task after the two below
         dependsOn: ['testDebugUnitTest', 'createDebugCoverageReport']) {
 
     def fileFilter = [
-            '**/R.class', '**/R$*.class', '**/BuildConfig.*',
-            '**/Manifest*.*', '**/*Test*.*', 'android/**/*.*'
+            '**/R.class',    // Android resources
+            '**/R$*.class',    // inner resources
+            '**/BuildConfig.*',
+            '**/Manifest*.*',
+            '**/*Test*.*',    // these are our own tests
+            'android/**/*.*'    // some SDK stuffs (?)
     ]
 
     def debugTree = fileTree(
@@ -72,12 +77,12 @@ task jacocoTestReport(
 
     sourceDirectories.setFrom files(mainSrc)
     classDirectories.setFrom files(debugTree)
-    executionData.setFrom fileTree(dir: "$buildDir", includes: [
-            // our Unit tests
-            "jacoco/testDebugUnitTest.exec",
-            // Instrumentation tests
-            "outputs/code-coverage/connected/*coverage.ec"
-    ])
+    executionData.setFrom(
+            fileTree(dir: buildDir, includes: [
+                    "jacoco/test*.exec",    // unit tests
+                    "outputs/**/connected/**/*coverage.ec"    // instrumented tests
+            ])
+    )
 
     reports {
         html.required.set(true)

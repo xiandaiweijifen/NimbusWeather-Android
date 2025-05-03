@@ -5,6 +5,7 @@ plugins {
     id 'jacoco'
 }
 
+// enable JaCoCo for each sub directory
 subprojects {
     jacoco {
         toolVersion = "0.8.10"
