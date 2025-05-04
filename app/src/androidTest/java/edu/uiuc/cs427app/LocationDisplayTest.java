@@ -30,22 +30,28 @@ public class LocationDisplayTest {
 
     // test 1: Chicago location data
     @Test
-    public void testChicagoLocationDisplay() {
+    public void testChicagoLocationDisplay() throws InterruptedException {
         Intent chicagoIntent = getIntentForCity("Chicago", 41.8781, -87.6298);
         try (ActivityScenario<MapActivity> scenario = ActivityScenario.launch(chicagoIntent)) {
+            Thread.sleep(2000);
             onView(withId(R.id.city_name)).check(matches(withText("City: Chicago")));
+            Thread.sleep(2000);
             onView(withId(R.id.latitude)).check(matches(withText("Latitude: 41.8781")));
+            Thread.sleep(2000);
             onView(withId(R.id.longitude)).check(matches(withText("Longitude: -87.6298")));
         }
     }
 
     // test 2: Champaign location data
     @Test
-    public void testChampaignLocationDisplay() {
+    public void testChampaignLocationDisplay() throws InterruptedException {
         Intent champaignIntent = getIntentForCity("Champaign", 40.1164, -88.2434);
         try (ActivityScenario<MapActivity> scenario = ActivityScenario.launch(champaignIntent)) {
+            Thread.sleep(2000);
             onView(withId(R.id.city_name)).check(matches(withText("City: Champaign")));
+            Thread.sleep(2000);
             onView(withId(R.id.latitude)).check(matches(withText("Latitude: 40.1164")));
+            Thread.sleep(2000);
             onView(withId(R.id.longitude)).check(matches(withText("Longitude: -88.2434")));
         }
     }
