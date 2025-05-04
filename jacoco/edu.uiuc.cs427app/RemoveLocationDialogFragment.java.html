@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>RemoveLocationDialogFragment.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">app</a> &gt; <a href="index.source.html" class="el_package">edu.uiuc.cs427app</a> &gt; <span class="el_source">RemoveLocationDialogFragment.java</span></div><h1>RemoveLocationDialogFragment.java</h1><pre class="source lang-java linenums">package edu.uiuc.cs427app;
+
+import android.app.AlertDialog;
+import android.content.DialogInterface;
+import android.os.Bundle;
+import android.content.Context;
+import android.app.Dialog;
+
+import java.util.ArrayList;
+
+import androidx.fragment.app.DialogFragment;
+
+<span class="fc" id="L13">public class RemoveLocationDialogFragment extends DialogFragment {</span>
+
+    // Interface for activity listener response when user clicks on confirm/cancel dialog buttons
+    public interface RemoveLocationDialogListener {
+        void onRemoveLocationDialogPositiveClick(DialogFragment dialog, ArrayList&lt;String&gt; removed_locations);
+        void onRemoveLocationDialogNegativeClick(DialogFragment dialog);
+    }
+
+    private RemoveLocationDialogListener listener;
+
+
+    // Creates dialog that allows user to select locations to remove from stored list of locations
+    @Override
+    public Dialog onCreateDialog(Bundle savedInstanceState) {
+<span class="fc" id="L27">        AlertDialog.Builder builder = new AlertDialog.Builder(getActivity());</span>
+
+<span class="fc" id="L29">        ArrayList&lt;Integer&gt; removedLocationsIndices = new ArrayList&lt;&gt;();  // Locations to remove from locations list</span>
+<span class="fc" id="L30">        Bundle args = getArguments();</span>
+<span class="pc bpc" id="L31" title="1 of 2 branches missed.">        if(args == null){</span>
+<span class="nc" id="L32">            return builder.create();</span>
+        }
+<span class="fc" id="L34">        ArrayList&lt;String&gt; savedLocations = getArguments().getStringArrayList(&quot;saved_locations&quot;);</span>
+<span class="pc bpc" id="L35" title="1 of 2 branches missed.">        if(savedLocations == null){</span>
+<span class="nc" id="L36">            return builder.create();</span>
+        }
+
+<span class="fc" id="L39">        builder.setTitle(&quot;Select Locations to Remove&quot;)</span>
+<span class="fc" id="L40">                .setMultiChoiceItems(savedLocations.toArray(new CharSequence[0]), null, new DialogInterface.OnMultiChoiceClickListener(){</span>
+                    @Override
+                    public void onClick(DialogInterface dialog, int which, boolean isChecked){
+<span class="pc bpc" id="L43" title="1 of 2 branches missed.">                        if (isChecked) {</span>
+<span class="fc" id="L44">                            removedLocationsIndices.add(which);</span>
+                        }
+<span class="nc bnc" id="L46" title="All 2 branches missed.">                        else if (removedLocationsIndices.contains(which)) {</span>
+<span class="nc" id="L47">                            removedLocationsIndices.remove(Integer.valueOf(which));</span>
+                        }
+<span class="fc" id="L49">                    }</span>
+                })
+<span class="fc" id="L51">                .setPositiveButton(&quot;Confirm&quot;, new DialogInterface.OnClickListener() {</span>
+                    @Override
+                    public void onClick(DialogInterface dialogInterface, int id) {
+<span class="fc" id="L54">                        ArrayList&lt;String&gt; removedLocations = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L55" title="All 2 branches covered.">                        for(int i = 0; i &lt; removedLocationsIndices.size(); i++){</span>
+<span class="fc" id="L56">                            removedLocations.add(savedLocations.get(removedLocationsIndices.get(i)));</span>
+                        }
+<span class="fc" id="L58">                        listener.onRemoveLocationDialogPositiveClick(RemoveLocationDialogFragment.this, removedLocations);</span>
+<span class="fc" id="L59">                    }</span>
+                })
+<span class="fc" id="L61">                .setNegativeButton(&quot;Cancel&quot;, new DialogInterface.OnClickListener(){</span>
+                    public void onClick(DialogInterface dialog, int id){
+<span class="nc" id="L63">                        listener.onRemoveLocationDialogNegativeClick(RemoveLocationDialogFragment.this);</span>
+<span class="nc" id="L64">                    }</span>
+                });
+
+<span class="fc" id="L67">        return builder.create();</span>
+
+    }
+
+
+    // Attaches activity listener to RemoveLocationDialogFragment
+    @Override
+    public void onAttach(Context context) {
+<span class="fc" id="L75">        super.onAttach(context);</span>
+        // Verify that MainActivity implements the callback interface.
+        try {
+            // Create RemoveLocationDialogListener to send new city name to MainActivity
+<span class="fc" id="L79">            listener = (RemoveLocationDialogFragment.RemoveLocationDialogListener) context;</span>
+<span class="nc" id="L80">        } catch (ClassCastException e) {</span>
+            // Throw exception because MainActivity doesn't implement the interface
+<span class="nc" id="L82">            throw new ClassCastException(getActivity()//activity.toString()</span>
+                    + &quot; must implement RemoveLocationDialogListener&quot;);
+<span class="fc" id="L84">        }</span>
+<span class="fc" id="L85">    }</span>
+
+
+}
+
+
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.7.202105040129</span></div></body></html>

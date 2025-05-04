@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>LoginActivity.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">app</a> &gt; <a href="index.source.html" class="el_package">edu.uiuc.cs427app</a> &gt; <span class="el_source">LoginActivity.java</span></div><h1>LoginActivity.java</h1><pre class="source lang-java linenums">package edu.uiuc.cs427app;
+
+import android.accounts.Account;
+import android.accounts.AccountManager;
+import android.os.Bundle;
+import android.widget.Button;
+import android.widget.EditText;
+import android.content.Intent;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+<span class="fc" id="L14">public class LoginActivity extends AppCompatActivity {</span>
+    private EditText editTextUsername, editTextPassword;
+
+    private AccountManager accountManager;
+    private static final String ACCOUNT_TYPE = &quot;edu.uiuc.cs427app.account&quot;;
+
+
+    // load xml resource, ui/listeners
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+<span class="fc" id="L24">        super.onCreate(savedInstanceState);</span>
+<span class="fc" id="L25">        setContentView(R.layout.activity_login);</span>
+
+        // Initialize views (ui elements): login
+<span class="fc" id="L28">        editTextUsername = findViewById(R.id.editTextUsername);</span>
+<span class="fc" id="L29">        editTextPassword = findViewById(R.id.editTextPassword);</span>
+<span class="fc" id="L30">        accountManager = AccountManager.get(this);</span>
+
+        // Initialize views (ui elements): buttons and links
+<span class="fc" id="L33">        Button buttonLogin = findViewById(R.id.buttonLogin);</span>
+<span class="fc" id="L34">        TextView textViewRegister = findViewById(R.id.textViewRegister);</span>
+
+        // On Click Event listeners
+<span class="fc" id="L37">        buttonLogin.setOnClickListener(v -&gt; loginUser());</span>
+<span class="pc" id="L38">        textViewRegister.setOnClickListener(v -&gt; startActivity(new Intent(this, RegisterActivity.class)));</span>
+
+<span class="fc" id="L40">    }</span>
+
+    // validate input credentials for login
+    private void loginUser() {
+<span class="fc" id="L44">        String username = editTextUsername.getText().toString();</span>
+<span class="fc" id="L45">        String password = editTextPassword.getText().toString();</span>
+
+<span class="pc bpc" id="L47" title="1 of 4 branches missed.">        if (username.isEmpty() || password.isEmpty()) {</span>
+<span class="fc" id="L48">            Toast.makeText(this, R.string.input_error, Toast.LENGTH_SHORT).show();</span>
+<span class="fc" id="L49">            return;</span>
+        }
+
+        // check if credentials are valid
+<span class="fc" id="L53">        Account[] accounts = accountManager.getAccountsByType(ACCOUNT_TYPE);</span>
+<span class="fc bfc" id="L54" title="All 2 branches covered.">        for (Account account : accounts) {</span>
+            // if valid move to main activity
+<span class="pc bpc" id="L56" title="1 of 4 branches missed.">            if (account.name.equals(username) &amp;&amp; accountManager.getPassword(account).equals(password)) {</span>
+<span class="fc" id="L57">                Toast.makeText(this,R.string.login_success, Toast.LENGTH_SHORT).show();</span>
+<span class="fc" id="L58">                Intent intent = new Intent(LoginActivity.this, MainActivity.class);</span>
+<span class="fc" id="L59">                intent.putExtra(&quot;username&quot;, username); // pass to Main, maybe it will be user later?</span>
+<span class="fc" id="L60">                startActivity(intent);</span>
+<span class="fc" id="L61">                finish();</span>
+<span class="fc" id="L62">                return;</span>
+            }
+        }
+        // invalid account credentials
+<span class="fc" id="L66">        Toast.makeText(this, R.string.login_failure, Toast.LENGTH_SHORT).show();</span>
+<span class="fc" id="L67">    }</span>
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.7.202105040129</span></div></body></html>

@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>RegisterActivity.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">app</a> &gt; <a href="index.source.html" class="el_package">edu.uiuc.cs427app</a> &gt; <span class="el_source">RegisterActivity.java</span></div><h1>RegisterActivity.java</h1><pre class="source lang-java linenums">package edu.uiuc.cs427app;
+
+import android.accounts.Account;
+import android.accounts.AccountManager;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.LinearLayout;
+import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import com.google.android.material.floatingactionbutton.FloatingActionButton;
+
+<span class="fc" id="L18">public class RegisterActivity extends AppCompatActivity {</span>
+
+    private EditText editTextUserName, editTextPassword;
+    LinearLayout colorThemeGroup;
+    private Button buttonRegister;
+    private AccountManager accountManager;
+    private static final String ACCOUNT_TYPE = &quot;edu.uiuc.cs427app.account&quot;;
+<span class="fc" id="L25">    private int selectedTheme = R.style.Theme_MyFirstApp;</span>
+    private FloatingActionButton selectedColorButton;
+    private SharedPreferences themePreferences;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        // Retrieve the last stored theme or the default and set the theme
+<span class="fc" id="L32">        themePreferences = getSharedPreferences(&quot;colorTheme&quot;, MODE_PRIVATE);</span>
+<span class="fc" id="L33">        int themeId = themePreferences.getInt(&quot;dynamicTheme&quot;, R.style.Theme_MyFirstApp);</span>
+<span class="fc" id="L34">        setTheme(themeId);</span>
+
+<span class="fc" id="L36">        super.onCreate(savedInstanceState);</span>
+<span class="fc" id="L37">        setContentView(R.layout.activity_register);</span>
+
+<span class="fc" id="L39">        editTextUserName = findViewById(R.id.editTextUsername);</span>
+<span class="fc" id="L40">        editTextPassword = findViewById(R.id.editTextPassword);</span>
+
+<span class="fc" id="L42">        colorThemeGroup = findViewById(R.id.themeGroup);</span>
+
+        // Add check mark to selected button
+<span class="fc" id="L45">        selectedColorButton = findViewById(getButtonIdFromThemeId(themeId));</span>
+<span class="fc" id="L46">        selectedColorButton.setImageResource(R.drawable.ic_check);</span>
+        // Add click listeners to all theme buttons and handle logic
+<span class="fc" id="L48">        getSelectedColor();</span>
+
+<span class="fc" id="L50">        buttonRegister = findViewById(R.id.buttonRegister);</span>
+<span class="fc" id="L51">        accountManager = AccountManager.get(this);</span>
+
+<span class="fc" id="L53">        buttonRegister.setOnClickListener(new View.OnClickListener() {</span>
+            @Override
+            public void onClick(View view) {
+<span class="fc" id="L56">                String userName = editTextUserName.getText().toString().trim();</span>
+<span class="fc" id="L57">                String password = editTextPassword.getText().toString().trim();</span>
+
+<span class="pc bpc" id="L59" title="1 of 4 branches missed.">                if (userName.isEmpty() || password.isEmpty()) {</span>
+<span class="fc" id="L60">                    Toast.makeText(RegisterActivity.this, &quot;Please fill in all the fields&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="fc" id="L61">                    return;</span>
+                }
+
+<span class="fc" id="L64">                Account account = new Account(userName, ACCOUNT_TYPE);</span>
+
+<span class="fc" id="L66">                boolean accountCreated = accountManager.addAccountExplicitly(account, password, null);</span>
+
+<span class="pc bpc" id="L68" title="1 of 2 branches missed.">                if (accountCreated) {</span>
+<span class="fc" id="L69">                    selectedTheme = themePreferences.getInt(&quot;dynamicTheme&quot;, R.style.Theme_MyFirstApp);</span>
+<span class="fc" id="L70">                    accountManager.setUserData(account, &quot;designTheme&quot;, String.valueOf(selectedTheme));</span>
+
+                    // Save the selected theme
+<span class="fc" id="L73">                    SharedPreferences.Editor editor = themePreferences.edit();</span>
+<span class="fc" id="L74">                    editor.putInt(userName, selectedTheme);</span>
+<span class="fc" id="L75">                    editor.apply();</span>
+
+<span class="fc" id="L77">                    Toast.makeText(RegisterActivity.this, &quot;Registration Successful&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="fc" id="L78">                    Intent intent = new Intent(RegisterActivity.this, MainActivity.class);</span>
+<span class="fc" id="L79">                    intent.putExtra(&quot;username&quot;, userName);</span>
+<span class="fc" id="L80">                    startActivity(intent);</span>
+<span class="fc" id="L81">                    finish();</span>
+<span class="fc" id="L82">                } else {</span>
+<span class="nc" id="L83">                    Toast.makeText(RegisterActivity.this, &quot;Account already exists or registration failed&quot;, Toast.LENGTH_SHORT).show();</span>
+                }
+<span class="fc" id="L85">            }</span>
+        });
+<span class="fc" id="L87">    }</span>
+
+    public void getSelectedColor() {
+<span class="fc bfc" id="L90" title="All 2 branches covered.">        for (int i = 0; i &lt; colorThemeGroup.getChildCount(); i++) {</span>
+<span class="fc" id="L91">            FloatingActionButton button = (FloatingActionButton) colorThemeGroup.getChildAt(i);</span>
+<span class="fc" id="L92">            button.setOnClickListener(color -&gt; {</span>
+<span class="nc bnc" id="L93" title="All 2 branches missed.">                if (selectedColorButton != null) {</span>
+                    // Remove check mark from previous selected button
+<span class="nc" id="L95">                    selectedColorButton.setImageDrawable(null);</span>
+                }
+                // Add check mark to newly selected button
+<span class="nc" id="L98">                button.setImageResource(R.drawable.ic_check);</span>
+<span class="nc" id="L99">                selectedColorButton = button;</span>
+
+<span class="nc bnc" id="L101" title="All 6 branches missed.">                switch (color.getId()) {</span>
+                    case R.id.blueBtn:
+<span class="nc" id="L103">                        selectedTheme = R.style.Theme1;</span>
+<span class="nc" id="L104">                        break;</span>
+                    case R.id.purpleBtn:
+<span class="nc" id="L106">                        selectedTheme = R.style.Theme_MyFirstApp;</span>
+<span class="nc" id="L107">                        break;</span>
+                    case R.id.greenBtn:
+<span class="nc" id="L109">                        selectedTheme = R.style.Theme2;</span>
+<span class="nc" id="L110">                        break;</span>
+                    case R.id.redBtn:
+<span class="nc" id="L112">                        selectedTheme = R.style.Theme3;</span>
+<span class="nc" id="L113">                        break;</span>
+                    case R.id.orangeBtn:
+<span class="nc" id="L115">                        selectedTheme = R.style.Theme4;</span>
+                        break;
+                }
+                // Save selected theme to dynamicTheme key
+<span class="nc" id="L119">                SharedPreferences.Editor editor = themePreferences.edit();</span>
+<span class="nc" id="L120">                editor.putInt(&quot;dynamicTheme&quot;, selectedTheme);</span>
+<span class="nc" id="L121">                editor.apply();</span>
+                // Recreate page so theme is applied
+<span class="nc" id="L123">                recreate();</span>
+<span class="nc" id="L124">            });</span>
+        }
+<span class="fc" id="L126">    }</span>
+
+    private int getButtonIdFromThemeId(int themeId) {
+<span class="pc bpc" id="L129" title="5 of 6 branches missed.">        switch (themeId) {</span>
+            case R.style.Theme1:
+<span class="nc" id="L131">                return R.id.blueBtn;</span>
+            case R.style.Theme_MyFirstApp:
+<span class="fc" id="L133">                return R.id.purpleBtn;</span>
+            case R.style.Theme2:
+<span class="nc" id="L135">                return R.id.greenBtn;</span>
+            case R.style.Theme3:
+<span class="nc" id="L137">                return R.id.redBtn;</span>
+            case R.style.Theme4:
+<span class="nc" id="L139">                return R.id.orangeBtn;</span>
+            default:
+<span class="nc" id="L141">                return R.style.Theme_MyFirstApp;</span>
+        }
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.7.202105040129</span></div></body></html>

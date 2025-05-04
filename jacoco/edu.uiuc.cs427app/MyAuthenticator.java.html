@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>MyAuthenticator.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">app</a> &gt; <a href="index.source.html" class="el_package">edu.uiuc.cs427app</a> &gt; <span class="el_source">MyAuthenticator.java</span></div><h1>MyAuthenticator.java</h1><pre class="source lang-java linenums">package edu.uiuc.cs427app;
+
+import android.accounts.AbstractAccountAuthenticator;
+import android.accounts.Account;
+import android.accounts.AccountAuthenticatorResponse;
+import android.accounts.NetworkErrorException;
+import android.content.Context;
+import android.os.Bundle;
+
+public class MyAuthenticator extends AbstractAccountAuthenticator {
+    public MyAuthenticator(Context context) {
+<span class="nc" id="L12">        super(context);</span>
+<span class="nc" id="L13">    }</span>
+
+    // don't allow edit account
+    @Override
+    public Bundle editProperties(AccountAuthenticatorResponse accountAuthenticatorResponse, String s) {
+<span class="nc" id="L18">        throw new UnsupportedOperationException();</span>
+    }
+
+    // don't allow add account through this method, use the register page
+    @Override
+    public Bundle addAccount(AccountAuthenticatorResponse accountAuthenticatorResponse, String s, String s1, String[] strings, Bundle bundle) throws NetworkErrorException {
+<span class="nc" id="L24">        return null;</span>
+    }
+
+    // don't use this method up to now
+    @Override
+    public Bundle confirmCredentials(AccountAuthenticatorResponse accountAuthenticatorResponse, Account account, Bundle bundle) throws NetworkErrorException {
+<span class="nc" id="L30">        return null;</span>
+    }
+
+    // don't use this method up to now
+    @Override
+    public Bundle getAuthToken(AccountAuthenticatorResponse accountAuthenticatorResponse, Account account, String s, Bundle bundle) throws NetworkErrorException {
+<span class="nc" id="L36">        throw new UnsupportedOperationException();</span>
+    }
+
+    // don't use this method up to now
+    @Override
+    public String getAuthTokenLabel(String s) {
+<span class="nc" id="L42">        throw new UnsupportedOperationException();</span>
+    }
+
+    // don't use this method up to now
+    @Override
+    public Bundle updateCredentials(AccountAuthenticatorResponse accountAuthenticatorResponse, Account account, String s, Bundle bundle) throws NetworkErrorException {
+<span class="nc" id="L48">        throw new UnsupportedOperationException();</span>
+    }
+
+    // don't use this method up to now
+    @Override
+    public Bundle hasFeatures(AccountAuthenticatorResponse accountAuthenticatorResponse, Account account, String[] strings) throws NetworkErrorException {
+<span class="nc" id="L54">        throw new UnsupportedOperationException();</span>
+    }
+
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.7.202105040129</span></div></body></html>
