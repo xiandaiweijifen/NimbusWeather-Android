@@ -1,0 +1,362 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>MainActivity.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">app</a> &gt; <a href="index.source.html" class="el_package">edu.uiuc.cs427app</a> &gt; <span class="el_source">MainActivity.java</span></div><h1>MainActivity.java</h1><pre class="source lang-java linenums">package edu.uiuc.cs427app;
+
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.TextView;
+import android.widget.LinearLayout;
+import android.widget.Toast;
+
+
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.fragment.app.DialogFragment;
+
+import com.android.volley.Request;
+import com.android.volley.RequestQueue;
+import com.android.volley.Response;
+import com.android.volley.VolleyError;
+import com.android.volley.toolbox.JsonObjectRequest;
+import com.android.volley.toolbox.Volley;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
+
+<span class="fc" id="L30">public class MainActivity extends AppCompatActivity implements NewCityDialogFragment.NewCityDialogListener,</span>
+                                                                RemoveLocationDialogFragment.RemoveLocationDialogListener,
+                                                                SelectLocationDialogFragment.SelectLocationDialogListener {
+    private TextView textViewWelcome;
+    private SharedPreferences themePreferences;
+
+    private LinearLayout locationContainer;
+    private SharedPreferences locationPreferences;
+    private ArrayList&lt;String&gt; savedLocations;
+
+    private SharedPreferences latitudeLongitudePreferences;
+    private String username;
+
+    private ArrayList&lt;String&gt; cityMatches;
+<span class="fc" id="L44">    private HashMap&lt;String, String&gt; cityMatchesCoordinates = new HashMap&lt;&gt;();</span>
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+<span class="fc" id="L48">        themePreferences = getSharedPreferences(&quot;colorTheme&quot;, MODE_PRIVATE);</span>
+
+        // Remove dynamicTheme so default is selected
+<span class="pc bpc" id="L51" title="1 of 2 branches missed.">        if (themePreferences.contains(&quot;dynamicTheme&quot;)) {</span>
+<span class="nc" id="L52">            themePreferences.edit().remove(&quot;dynamicTheme&quot;).apply();</span>
+        }
+        // Set the welcome message with team number
+<span class="fc" id="L55">        username = getIntent().getStringExtra(&quot;username&quot;);</span>
+
+        // Retrieve selected theme for user
+<span class="fc" id="L58">        int selectedTheme = themePreferences.getInt(username, R.style.Theme_MyFirstApp);</span>
+        // Set the theme
+<span class="fc" id="L60">        setTheme(selectedTheme);</span>
+
+<span class="fc" id="L62">        super.onCreate(savedInstanceState);</span>
+<span class="fc" id="L63">        setContentView(R.layout.activity_main);</span>
+
+<span class="fc" id="L65">        textViewWelcome = findViewById(R.id.textViewWelcome);</span>
+
+
+        // Set the welcome message
+        // textViewWelcome.setText(&quot;Welcome to the App!&quot;);
+<span class="fc" id="L70">        username = getIntent().getStringExtra(&quot;username&quot;);</span>
+
+<span class="pc bpc" id="L72" title="1 of 4 branches missed.">        if (username != null &amp;&amp; !username.isEmpty()) {</span>
+<span class="fc" id="L73">            textViewWelcome.setText(&quot;Welcome to the App, &quot; + username + &quot;！&quot;);</span>
+        } else {
+<span class="fc" id="L75">            textViewWelcome.setText(&quot;Welcome to the App!&quot;);</span>
+        }
+
+        // Set the APP title with username
+<span class="pc bpc" id="L79" title="1 of 4 branches missed.">        if (username != null &amp;&amp; !username.isEmpty()) {</span>
+<span class="fc" id="L80">            setTitle(&quot;Team 32 - &quot; + username);</span>
+        } else {
+<span class="fc" id="L82">            setTitle(&quot;Team 32&quot;);</span>
+        }
+
+
+        // deprecated button: click to navigate to the registration page
+        // now only the login page can navigate to the registration page
+        //Button buttonRegister = findViewById(R.id.buttonRegister);
+        //buttonRegister.setOnClickListener(new View.OnClickListener() {
+        //    @Override
+        //    public void onClick(View view) {
+        //        Intent intent = new Intent(MainActivity.this, RegisterActivity.class);
+        //        startActivity(intent);
+        //    }
+        //});
+
+        // Container to store all locations
+<span class="fc" id="L98">        locationContainer = findViewById(R.id.locationContainer);</span>
+
+        // Get user saved locations
+<span class="fc" id="L101">        locationPreferences = getSharedPreferences(&quot;userLocations&quot;, MODE_PRIVATE);</span>
+<span class="fc" id="L102">        String stringLocations = locationPreferences.getString(username, &quot;&quot;);</span>
+<span class="pc bpc" id="L103" title="1 of 4 branches missed.">        if((username!= null) &amp;&amp; (!stringLocations.equals(&quot;&quot;))){</span>
+<span class="nc" id="L104">            String[] locations = stringLocations.split(&quot;#&quot;);</span>
+<span class="nc" id="L105">            savedLocations = new ArrayList&lt;String&gt;(Arrays.asList(locations));</span>
+<span class="nc" id="L106">        }</span>
+        else{
+<span class="fc" id="L108">            savedLocations = new ArrayList&lt;&gt;();</span>
+        }
+
+        // Add all saved cities to main page
+<span class="pc bpc" id="L112" title="1 of 2 branches missed.">        for(String city : savedLocations){</span>
+<span class="nc" id="L113">            LinearLayout newLocation = createLocationRow(city);</span>
+<span class="nc" id="L114">            locationContainer.addView(newLocation);</span>
+<span class="nc" id="L115">        }</span>
+
+        // Click to open dialog to add new location
+<span class="fc" id="L118">        Button buttonAddLocation = findViewById(R.id.buttonAddLocation);</span>
+<span class="fc" id="L119">        buttonAddLocation.setOnClickListener(new View.OnClickListener(){</span>
+            @Override
+            public void onClick(View view){
+<span class="fc" id="L122">                DialogFragment dialog = new NewCityDialogFragment();</span>
+<span class="fc" id="L123">                dialog.show(getSupportFragmentManager(), &quot;NewCityDialogFragment&quot;);</span>
+<span class="fc" id="L124">            }</span>
+
+        });
+
+<span class="fc" id="L128">        cityMatches = new ArrayList&lt;&gt;();</span>
+
+        // Click to open dialog to remove a location
+<span class="fc" id="L131">        Button buttonRemoveLocation = findViewById(R.id.buttonRemoveLocation);</span>
+<span class="fc" id="L132">        Bundle args = new Bundle();</span>
+<span class="fc" id="L133">        args.putStringArrayList(&quot;saved_locations&quot;, savedLocations);</span>
+<span class="fc" id="L134">        buttonRemoveLocation.setOnClickListener(new View.OnClickListener(){</span>
+            @Override
+            public  void onClick(View view){
+<span class="fc" id="L137">                DialogFragment dialog = new RemoveLocationDialogFragment();</span>
+<span class="fc" id="L138">                dialog.setArguments(args);</span>
+<span class="fc" id="L139">                dialog.show(getSupportFragmentManager(), &quot;RemoveCityDialogFragment&quot;);</span>
+<span class="fc" id="L140">            }</span>
+        });
+
+        // Click to return to the login page
+<span class="fc" id="L144">        Button buttonLogout = findViewById(R.id.buttonLogout);</span>
+<span class="fc" id="L145">        buttonLogout.setOnClickListener(new View.OnClickListener() {</span>
+            @Override
+            public void onClick(View view) {
+<span class="fc" id="L148">                Intent intent = new Intent(MainActivity.this, LoginActivity.class);</span>
+<span class="fc" id="L149">                intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);</span>
+<span class="fc" id="L150">                startActivity(intent);</span>
+<span class="fc" id="L151">                finish();</span>
+<span class="fc" id="L152">            }</span>
+        });
+<span class="fc" id="L154">    }</span>
+
+
+    // User clicks Confirm button to add new city in dialog -&gt; opens new dialog to select city from matching cities
+    public void onNewCityDialogPositiveClick(DialogFragment dialog, String cityName) {
+<span class="fc" id="L159">        matchCityName(cityName);</span>
+
+<span class="fc" id="L161">    }</span>
+
+    // User clicks cancel in dialog for new city, do nothing
+    public void onNewCityDialogNegativeClick(DialogFragment dialog) {
+<span class="nc" id="L165">    }</span>
+
+    // User clicks confirm in dialog for remove locations -&gt; location is removed
+    public void onRemoveLocationDialogPositiveClick(DialogFragment dialog, ArrayList&lt;String&gt; removed_locations){
+<span class="fc bfc" id="L169" title="All 2 branches covered.">        for (int i=locationContainer.getChildCount() - 1; i &gt;= 0; i--){ // Iterate backwards because deleting locations from locationContainer</span>
+<span class="fc" id="L170">            LinearLayout locationLayout = (LinearLayout) locationContainer.getChildAt(i);</span>
+<span class="fc" id="L171">            TextView locationName = (TextView) locationLayout.getChildAt(0);</span>
+<span class="pc bpc" id="L172" title="1 of 2 branches missed.">            if(removed_locations.contains(locationName.getText().toString())){</span>
+<span class="fc" id="L173">                locationContainer.removeView(locationLayout);</span>
+            }
+        }
+
+        // Save updated locations
+<span class="fc bfc" id="L178" title="All 2 branches covered.">        for (String location : removed_locations){</span>
+<span class="fc" id="L179">            savedLocations.remove(location);</span>
+<span class="fc" id="L180">        }</span>
+<span class="fc" id="L181">        String locationString = String.join(&quot;#&quot;, savedLocations);</span>
+<span class="fc" id="L182">        locationPreferences = getSharedPreferences(&quot;userLocations&quot;, MODE_PRIVATE);</span>
+<span class="fc" id="L183">        SharedPreferences.Editor editor = locationPreferences.edit();</span>
+<span class="fc" id="L184">        editor.putString(username, locationString);</span>
+<span class="fc" id="L185">        editor.apply();</span>
+
+
+<span class="fc" id="L188">    }</span>
+
+    // User clicks cancel in dialog for remove location, do nothing
+    public void onRemoveLocationDialogNegativeClick(DialogFragment dialog) {
+<span class="nc" id="L192">    }</span>
+
+    // User clicks confirm in dialog for select locations -&gt; specific location is added
+    public void onSelectLocationDialogPositiveClick(DialogFragment dialog, String cityName){
+
+        // Check if city already saved
+<span class="pc bpc" id="L198" title="1 of 2 branches missed.">        if(savedLocations.contains(cityName)){</span>
+<span class="nc" id="L199">            Toast.makeText(MainActivity.this, &quot;City already saved.&quot;, Toast.LENGTH_SHORT).show();</span>
+        }
+        else {
+            // Save new cityName
+<span class="fc" id="L203">            savedLocations.add(cityName);</span>
+<span class="fc" id="L204">            String locationString = String.join(&quot;#&quot;, savedLocations);</span>
+<span class="fc" id="L205">            locationPreferences = getSharedPreferences(&quot;userLocations&quot;, MODE_PRIVATE);</span>
+<span class="fc" id="L206">            SharedPreferences.Editor editor = locationPreferences.edit();</span>
+<span class="fc" id="L207">            editor.putString(username, locationString);</span>
+<span class="fc" id="L208">            editor.apply();</span>
+
+            // Save latitude and longitude
+<span class="fc" id="L211">            latitudeLongitudePreferences = getSharedPreferences(&quot;locationLatitudeLongitude&quot;, MODE_PRIVATE);</span>
+<span class="fc" id="L212">            SharedPreferences.Editor latlongeditor = latitudeLongitudePreferences.edit();</span>
+<span class="fc" id="L213">            String latitude = cityMatchesCoordinates.get(cityName).split(&quot;,&quot;)[0];</span>
+<span class="fc" id="L214">            String longitude = cityMatchesCoordinates.get(cityName).split(&quot;,&quot;)[1];</span>
+<span class="fc" id="L215">            latlongeditor.putString(cityName, latitude + &quot;,&quot; + longitude);</span>
+<span class="fc" id="L216">            latlongeditor.apply();</span>
+
+<span class="fc" id="L218">            LinearLayout newLocation = createLocationRow(cityName);</span>
+<span class="fc" id="L219">            locationContainer.addView(newLocation);</span>
+        }
+
+<span class="fc" id="L222">    }</span>
+
+    // User clicks cancel in dialog for select location, do nothing
+    public void onSelectLocationDialogNegativeClick(DialogFragment dialog) {
+<span class="nc" id="L226">    }</span>
+
+    // Creates new row of city name and buttons to be added
+    public LinearLayout createLocationRow(String cityName){
+<span class="fc" id="L230">        float scale = getResources().getDisplayMetrics().density;</span>
+
+<span class="fc" id="L232">        LinearLayout newLocation = new LinearLayout(MainActivity.this);</span>
+<span class="fc" id="L233">        newLocation.setOrientation(LinearLayout.HORIZONTAL);</span>
+<span class="fc" id="L234">        LinearLayout.LayoutParams newLocationParams = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT,</span>
+                LinearLayout.LayoutParams.WRAP_CONTENT);
+<span class="fc" id="L236">        newLocation.setLayoutParams(newLocationParams);</span>
+
+<span class="fc" id="L238">        TextView textCity = new TextView(MainActivity.this);</span>
+<span class="fc" id="L239">        textCity.setText(cityName);</span>
+<span class="fc" id="L240">        LinearLayout.LayoutParams textCityParams = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT,</span>
+                LinearLayout.LayoutParams.WRAP_CONTENT);
+<span class="fc" id="L242">        textCityParams.weight = 1;</span>
+<span class="fc" id="L243">        textCity.setLayoutParams(textCityParams);</span>
+
+<span class="fc" id="L245">        Button buttonWeather = new Button(MainActivity.this);</span>
+<span class="fc" id="L246">        buttonWeather.setText(&quot;Weather&quot;);</span>
+<span class="fc" id="L247">        LinearLayout.LayoutParams buttonWeatherParams = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT,</span>
+                (int) (45 * scale + 0.5f));
+<span class="fc" id="L249">        buttonWeather.setLayoutParams(buttonWeatherParams);</span>
+<span class="fc" id="L250">        buttonWeather.setOnClickListener(new View.OnClickListener() {</span>
+            @Override
+            public void onClick(View view){
+<span class="nc" id="L253">                Intent intent = new Intent(MainActivity.this, WeatherActivity.class);</span>
+<span class="nc" id="L254">                intent.putExtra(&quot;city&quot;, cityName);</span>
+<span class="nc" id="L255">                intent.putExtra(&quot;username&quot;, username);</span>
+
+<span class="nc" id="L257">                latitudeLongitudePreferences = getSharedPreferences(&quot;locationLatitudeLongitude&quot;, MODE_PRIVATE);</span>
+<span class="nc" id="L258">                String latitudeLongitude = latitudeLongitudePreferences.getString(cityName, &quot;&quot;);</span>
+<span class="nc bnc" id="L259" title="All 2 branches missed.">                if(!latitudeLongitude.equals(&quot;&quot;)){</span>
+<span class="nc" id="L260">                    intent.putExtra(&quot;latitude&quot;, Double.parseDouble(latitudeLongitude.split(&quot;,&quot;)[0]));</span>
+<span class="nc" id="L261">                    intent.putExtra(&quot;longitude&quot;, Double.parseDouble(latitudeLongitude.split(&quot;,&quot;)[1]));</span>
+                }
+
+<span class="nc" id="L264">                startActivity(intent);</span>
+<span class="nc" id="L265">            }</span>
+        });
+
+<span class="fc" id="L268">        Button buttonCityDetails = new Button(MainActivity.this);</span>
+<span class="fc" id="L269">        buttonCityDetails.setText(&quot;Map&quot;);</span>
+<span class="fc" id="L270">        LinearLayout.LayoutParams buttonCityDetailsParams = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT,</span>
+                (int) (45 * scale + 0.5f));
+<span class="fc" id="L272">        buttonCityDetails.setLayoutParams(buttonCityDetailsParams);</span>
+<span class="fc" id="L273">        buttonCityDetails.setOnClickListener(new View.OnClickListener() {</span>
+            @Override
+            public void onClick(View view){
+<span class="nc" id="L276">                Intent intent = new Intent(MainActivity.this, MapActivity.class);</span>
+<span class="nc" id="L277">                intent.putExtra(&quot;city&quot;, cityName);</span>
+<span class="nc" id="L278">                intent.putExtra(&quot;username&quot;, username);</span>
+
+<span class="nc" id="L280">                latitudeLongitudePreferences = getSharedPreferences(&quot;locationLatitudeLongitude&quot;, MODE_PRIVATE);</span>
+<span class="nc" id="L281">                String latitudeLongitude = latitudeLongitudePreferences.getString(cityName, &quot;&quot;);</span>
+<span class="nc" id="L282">                intent.putExtra(&quot;latitude&quot;, Double.parseDouble(latitudeLongitude.split(&quot;,&quot;)[0]));</span>
+<span class="nc" id="L283">                intent.putExtra(&quot;longitude&quot;, Double.parseDouble(latitudeLongitude.split(&quot;,&quot;)[1]));</span>
+
+<span class="nc" id="L285">                startActivity(intent);</span>
+<span class="nc" id="L286">            }</span>
+        });
+
+<span class="fc" id="L289">        newLocation.addView(textCity);</span>
+<span class="fc" id="L290">        newLocation.addView(buttonWeather);</span>
+<span class="fc" id="L291">        newLocation.addView(buttonCityDetails);</span>
+
+<span class="fc" id="L293">        return newLocation;</span>
+    }
+
+
+    // JSON request to get matches for cityName, opens dialog for user to select from matches
+    public void matchCityName(String cityName){
+        // Create a new Volley request queue for network requests
+<span class="fc" id="L300">        RequestQueue requestQueue = Volley.newRequestQueue(this);</span>
+
+<span class="fc" id="L302">        cityMatches = new ArrayList&lt;&gt;();</span>
+
+        // Geocoding api for getting latitude and longitude.
+<span class="fc" id="L305">        String url = &quot;https://geocoding-api.open-meteo.com/v1/search?name=&quot; + cityName + &quot;&amp;count=10&amp;language=en&amp;format=json&quot;;</span>
+
+        // Create a JSON request to fetch the city data.
+<span class="fc" id="L308">        JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(Request.Method.GET, url, null, new Response.Listener&lt;JSONObject&gt;() {</span>
+            @Override
+            public void onResponse(JSONObject response) {
+                try {
+                    // Gets results array.
+<span class="fc" id="L313">                    JSONArray res = response.getJSONArray(&quot;results&quot;);</span>
+<span class="pc bpc" id="L314" title="1 of 2 branches missed.">                    if (res.length() &gt; 0) {</span>
+<span class="fc bfc" id="L315" title="All 2 branches covered.">                        for(int i=0; i &lt; res.length(); i++){</span>
+<span class="fc" id="L316">                            JSONObject cityData = res.getJSONObject(i);</span>
+
+<span class="fc" id="L318">                            String name = cityData.getString(&quot;name&quot;);</span>
+<span class="fc" id="L319">                            String state = cityData.getString(&quot;admin1&quot;);</span>
+<span class="fc" id="L320">                            String country = cityData.getString(&quot;country&quot;);</span>
+<span class="fc" id="L321">                            double latitude = cityData.getDouble(&quot;latitude&quot;);</span>
+<span class="fc" id="L322">                            double longitude = cityData.getDouble(&quot;longitude&quot;);</span>
+
+<span class="fc" id="L324">                            cityMatches.add(name + &quot;, &quot; + state + &quot;, &quot; + country);</span>
+<span class="fc" id="L325">                            cityMatchesCoordinates.put(name + &quot;, &quot; + state + &quot;, &quot; + country, latitude + &quot;, &quot; + longitude);</span>
+
+                        }
+
+
+<span class="fc" id="L330">                        runOnUiThread(new Runnable() {</span>
+                            @Override
+                            public void run() {
+<span class="fc" id="L333">                                Bundle args = new Bundle();</span>
+<span class="fc" id="L334">                                args.putStringArrayList(&quot;cityMatches&quot;, cityMatches);</span>
+<span class="fc" id="L335">                                DialogFragment dialogSelectCity = new SelectLocationDialogFragment();</span>
+<span class="fc" id="L336">                                dialogSelectCity.setArguments(args);</span>
+<span class="fc" id="L337">                                dialogSelectCity.show(getSupportFragmentManager(), &quot;SelectCityDialogFragment&quot;);</span>
+<span class="fc" id="L338">                            }</span>
+                        });
+
+                    }
+<span class="nc" id="L342">                } catch (Exception e) {</span>
+                    // Parsing error
+<span class="nc" id="L344">                    Toast.makeText(MainActivity.this, &quot;Error in parsing the data given. &quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="fc" id="L345">                }</span>
+<span class="fc" id="L346">            }</span>
+<span class="fc" id="L347">        }, new Response.ErrorListener() {</span>
+            // If api request fails
+            @Override
+            public void onErrorResponse(VolleyError error) {
+<span class="nc" id="L351">                Toast.makeText(MainActivity.this, &quot;Failed to fetch the coordinates. Please try again.&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="nc" id="L352">            }</span>
+        });
+
+        // Add the JSON request to the queue to execute it.
+<span class="fc" id="L356">        requestQueue.add(jsonObjectRequest);</span>
+<span class="fc" id="L357">    }</span>
+
+
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.7.202105040129</span></div></body></html>

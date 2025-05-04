@@ -1,0 +1,331 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>WeatherActivity.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">app</a> &gt; <a href="index.source.html" class="el_package">edu.uiuc.cs427app</a> &gt; <span class="el_source">WeatherActivity.java</span></div><h1>WeatherActivity.java</h1><pre class="source lang-java linenums">package edu.uiuc.cs427app;
+
+import android.content.Intent;
+import android.graphics.Typeface;
+import android.os.Bundle;
+import android.widget.Button;
+import android.widget.TextView;
+import android.content.SharedPreferences;
+
+// Utilities: api errors
+import android.util.Log;
+
+// Volley: handle API calls
+import android.widget.Toast;
+import com.android.volley.Request;
+import com.android.volley.Response;
+import com.android.volley.RequestQueue;
+import com.android.volley.VolleyError;
+import com.android.volley.toolbox.Volley;
+import com.android.volley.toolbox.JsonArrayRequest;
+import com.android.volley.toolbox.JsonObjectRequest;
+
+// JSON: handle JSON parsing
+import org.json.JSONObject;
+
+// Text &amp; Utilities: Date/Time formatting
+import java.util.Date;
+import java.util.Locale;
+import java.util.TimeZone;
+import java.text.SimpleDateFormat;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+<span class="fc" id="L34">public class WeatherActivity extends AppCompatActivity {</span>
+
+    String cityName;
+    double latitude;
+    double longitude;
+    TextView textCity;
+    TextView textDate;
+    TextView textTemperature;
+    TextView textWeather;
+    TextView textHumidity;
+    TextView textWind;
+
+    // For location and weather api
+    private static final String ACCUWEATHER_API_KEY = BuildConfig.ACCUWEATHER_API_KEY;
+    private static final String REQUEST_TAG = &quot;WeatherRequest&quot;;
+    private RequestQueue requestQueue;
+    private String locationKey;
+    private TextView weatherIcon;
+<span class="fc" id="L52">    private boolean isFontLoaded = false;</span>
+
+    // added a json object for last weather data
+    private JSONObject LastWeatherData;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+
+        // Set theme based on username
+<span class="fc" id="L61">        String username = getIntent().getStringExtra(&quot;username&quot;);</span>
+        
+<span class="fc" id="L63">        SharedPreferences themePreferences = getSharedPreferences(&quot;colorTheme&quot;, MODE_PRIVATE);</span>
+<span class="fc" id="L64">        int selectedTheme = themePreferences.getInt(username, R.style.Theme_MyFirstApp);</span>
+        
+<span class="fc" id="L66">        setTheme(selectedTheme);</span>
+        
+<span class="fc" id="L68">        super.onCreate(savedInstanceState);</span>
+<span class="fc" id="L69">        setContentView(R.layout.activity_weather);</span>
+
+        // Retrieve the username from the Intent and update the title accordingly
+<span class="pc bpc" id="L72" title="1 of 2 branches missed.">        if (getSupportActionBar() != null) {</span>
+<span class="pc bpc" id="L73" title="2 of 4 branches missed.">            if (username != null &amp;&amp; !username.isEmpty()) {</span>
+<span class="fc" id="L74">                getSupportActionBar().setTitle(&quot;Team 32 - &quot; + username);</span>
+            } else {
+<span class="nc" id="L76">                getSupportActionBar().setTitle(&quot;Team 32&quot;);</span>
+            }
+        }
+
+<span class="fc" id="L80">        cityName = getIntent().getStringExtra(&quot;city&quot;);</span>
+<span class="fc" id="L81">        latitude = getIntent().getDoubleExtra(&quot;latitude&quot;, 0);</span>
+<span class="fc" id="L82">        longitude = getIntent().getDoubleExtra(&quot;longitude&quot;, 0);</span>
+<span class="fc" id="L83">        Log.d(&quot;WeatherActivity&quot;, &quot;Received Intent: city=&quot; + cityName + &quot;, lat=&quot; + latitude + &quot;, lon=&quot; + longitude);</span>
+
+<span class="fc" id="L85">        textCity = findViewById(R.id.cityname);</span>
+<span class="pc bpc" id="L86" title="2 of 4 branches missed.">        if (cityName != null &amp;&amp; !cityName.isEmpty()) {</span>
+<span class="fc" id="L87">            textCity.setText(cityName);</span>
+        } else {
+<span class="nc" id="L89">            textCity.setText(&quot;Unknown City&quot;); // Need to always display something to user</span>
+        }
+
+        // reference UI elements
+<span class="fc" id="L93">        textDate = findViewById(R.id.date); // Need date and time included</span>
+<span class="fc" id="L94">        textTemperature = findViewById(R.id.temperature);</span>
+<span class="fc" id="L95">        textWeather = findViewById(R.id.weather);</span>
+<span class="fc" id="L96">        textHumidity = findViewById(R.id.humidity);</span>
+<span class="fc" id="L97">        textWind = findViewById(R.id.wind);</span>
+<span class="fc" id="L98">        weatherIcon = findViewById(R.id.weatherIcon); // Added Weather Icon</span>
+
+        // Load the Weather Icons font
+<span class="fc" id="L101">        loadWeatherIconFont();</span>
+
+        // Initialize Volley request queue, fetch location key (req. for weather data)
+<span class="fc" id="L104">        requestQueue = Volley.newRequestQueue(this);</span>
+<span class="fc" id="L105">        fetchLocationKey();</span>
+
+
+        // Leads to the Weather Insights page
+<span class="fc" id="L109">        Button btnWeatherInsights = findViewById(R.id.btnWeatherInsights);</span>
+<span class="fc" id="L110">        btnWeatherInsights.setOnClickListener(v -&gt; {</span>
+                    // build a String summarizing the weather info (will be used by the LLM)
+<span class="nc" id="L112">                    String weatherInfo = &quot;Temperature: &quot; + textTemperature.getText()</span>
+<span class="nc" id="L113">                            + &quot;, Weather: &quot; + textWeather.getText()</span>
+<span class="nc" id="L114">                            + &quot;, Humidity: &quot; + textHumidity.getText()</span>
+<span class="nc" id="L115">                            + &quot;, Wind: &quot; + textWind.getText();</span>
+<span class="nc" id="L116">                    Intent intent = new Intent(WeatherActivity.this, WeatherInsightsActivity.class);</span>
+<span class="nc" id="L117">                    intent.putExtra(&quot;weatherInfo&quot;, weatherInfo);</span>
+<span class="nc" id="L118">                    startActivity(intent);</span>
+<span class="nc" id="L119">        });</span>
+
+        // Add the Exit button and return to MainActivity
+<span class="fc" id="L122">        Button buttonExit = findViewById(R.id.buttonExit);</span>
+<span class="fc" id="L123">        buttonExit.setOnClickListener(view -&gt; {</span>
+<span class="nc" id="L124">            finish();</span>
+<span class="nc" id="L125">        });</span>
+<span class="fc" id="L126">    }</span>
+
+    // load weather icon font
+    private void loadWeatherIconFont() {
+        try {
+<span class="fc" id="L131">            Typeface weatherFont = Typeface.createFromAsset(getAssets(), &quot;fonts/weathericons-regular-webfont.ttf&quot;);</span>
+<span class="pc bpc" id="L132" title="1 of 2 branches missed.">            if (weatherFont != null) {</span>
+<span class="fc" id="L133">                weatherIcon.setTypeface(weatherFont);</span>
+<span class="fc" id="L134">                isFontLoaded = true;</span>
+<span class="fc" id="L135">                Log.d(&quot;WeatherActivity&quot;, &quot;Weather Icons font loaded successfully&quot;);</span>
+            } else {
+<span class="nc" id="L137">                Log.e(&quot;WeatherActivity&quot;, &quot;Weather Icons font is null&quot;);</span>
+<span class="nc" id="L138">                Toast.makeText(this, &quot;Weather Icon font is null&quot;, Toast.LENGTH_SHORT).show();</span>
+            }
+<span class="nc" id="L140">        } catch (Exception e) {</span>
+<span class="nc" id="L141">            Log.e(&quot;WeatherActivity&quot;, &quot;Failed to load weather Icons font&quot;, e);</span>
+<span class="nc" id="L142">            Toast.makeText(this, &quot;Failed to load weather Icon font&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="fc" id="L143">        }</span>
+<span class="fc" id="L144">    }</span>
+
+    // Error handling for API calls
+    private void handleAPIError(VolleyError error, String apiName) {
+<span class="nc" id="L148">        String msg = apiName + &quot; API Failed&quot;;</span>
+<span class="nc bnc" id="L149" title="All 2 branches missed.">        if (error.networkResponse != null) {</span>
+<span class="nc" id="L150">            msg += &quot; (Code: &quot; + error.networkResponse.statusCode + &quot;)&quot;;</span>
+<span class="nc bnc" id="L151" title="All 2 branches missed.">            if (error.networkResponse.data != null) {</span>
+                try {
+<span class="nc" id="L153">                    String responseBody = new String(error.networkResponse.data, &quot;utf-8&quot;);</span>
+<span class="nc" id="L154">                    Log.e(&quot;WeatherActivity&quot;, &quot;Error response for &quot; + apiName + &quot;: &quot; + responseBody);</span>
+<span class="nc" id="L155">                    msg += &quot; - &quot; + responseBody;</span>
+<span class="nc" id="L156">                } catch (Exception e) {</span>
+<span class="nc" id="L157">                    Log.e(&quot;WeatherActivity&quot;, &quot;Error reading &quot; + apiName + &quot; response&quot;, e);</span>
+<span class="nc" id="L158">                }</span>
+            }
+        } else {
+<span class="nc bnc" id="L161" title="All 2 branches missed.">            msg += &quot; - &quot; + (error.getMessage() != null ? error.getMessage() : &quot;Unknown error&quot;);</span>
+<span class="nc bnc" id="L162" title="All 2 branches missed.">            Log.e(&quot;WeatherActivity&quot;, apiName + &quot; Error: &quot; + (error.getMessage() != null ? error.getMessage() : &quot;No message&quot;));</span>
+        }
+<span class="nc" id="L164">        Toast.makeText(this, msg, Toast.LENGTH_LONG).show();</span>
+<span class="nc" id="L165">    }</span>
+
+    // Get location key for weather data
+    private void fetchLocationKey() {
+        // validate coordinates
+<span class="pc bpc" id="L170" title="3 of 4 branches missed.">        if (latitude == 0 &amp;&amp; longitude == 0) {</span>
+<span class="nc" id="L171">            Log.d(&quot;WeatherActivity&quot;, &quot;Latitude: &quot; + latitude + &quot;, Longitude: &quot; + longitude);</span>
+<span class="nc" id="L172">            Toast.makeText(this, &quot;Invalid coordinates&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="nc" id="L173">            finish(); // invalid coordinates, close activity</span>
+<span class="nc" id="L174">            return;</span>
+        }
+
+        // Access API
+<span class="fc" id="L178">        String url = &quot;https://dataservice.accuweather.com/locations/v1/cities/geoposition/search&quot; +</span>
+                &quot;?apikey=&quot; + ACCUWEATHER_API_KEY + &quot;&amp;q=&quot; + latitude + &quot;,&quot; + longitude;
+<span class="fc" id="L180">        Log.d(&quot;WeatherActivity&quot;, &quot;Request URL: &quot; + url);</span>
+
+        // GET request
+<span class="fc" id="L183">        JsonObjectRequest request = new JsonObjectRequest(Request.Method.GET, url, null,</span>
+                response -&gt; {
+<span class="fc" id="L185">                    Log.d(&quot;WeatherActivity&quot;, &quot;Locations API Response: &quot; + response.toString());</span>
+                    try {
+                        // 1: Fetch location key (city, and country) and time zone
+<span class="fc" id="L188">                        locationKey = response.getString(&quot;Key&quot;);</span>
+<span class="fc" id="L189">                        String timeZone = response.getJSONObject(&quot;TimeZone&quot;).getString(&quot;Name&quot;);</span>
+
+                        // 2: Use locationKey to get WeatherData
+<span class="fc" id="L192">                        fetchWeatherData(locationKey, timeZone);</span>
+<span class="nc" id="L193">                    } catch (Exception e) {</span>
+<span class="nc" id="L194">                        Log.e(&quot;WeatherActivity&quot;, &quot;Error parsing location response&quot;, e);</span>
+<span class="nc" id="L195">                        Toast.makeText(this, &quot;Error parsing location&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="fc" id="L196">                    }</span>
+<span class="fc" id="L197">                },</span>
+<span class="nc" id="L198">                error -&gt; handleAPIError(error, &quot;Locations&quot;));</span>
+
+<span class="fc" id="L200">        request.setTag(REQUEST_TAG);</span>
+<span class="fc" id="L201">        requestQueue.add(request);</span>
+<span class="fc" id="L202">    }</span>
+
+    // Fetch weather data, updated to accept time zone
+    private void fetchWeatherData(String locationKey, String timeZone) {
+        // Access API
+<span class="fc" id="L207">        String url = &quot;https://dataservice.accuweather.com/currentconditions/v1/&quot; + locationKey +</span>
+                &quot;?apikey=&quot; + ACCUWEATHER_API_KEY + &quot;&amp;details=true&quot;;
+<span class="fc" id="L209">        Log.d(&quot;WeatherActivity&quot;, &quot;Weather Request URL: &quot; + url);</span>
+
+        // GET request
+<span class="fc" id="L212">        JsonArrayRequest request = new JsonArrayRequest(Request.Method.GET, url, null,</span>
+                response -&gt; {
+<span class="fc" id="L214">                    Log.d(&quot;WeatherActivity&quot;, &quot;Weather API Response: &quot; + response.toString());</span>
+                    try {
+                        // Parse as a JSONArray; response is array w/one JSONObject
+<span class="fc" id="L217">                        JSONObject weatherData = response.getJSONObject(0);</span>
+<span class="fc" id="L218">                        LastWeatherData = weatherData;</span>
+                        // Parse and format date/time
+<span class="fc" id="L220">                        String dateTimeStr = weatherData.getString(&quot;LocalObservationDateTime&quot;);</span>
+<span class="fc" id="L221">                        SimpleDateFormat isoFormat = new SimpleDateFormat(&quot;yyyy-MM-dd'T'HH:mm:ssXXX&quot;, Locale.getDefault());</span>
+<span class="fc" id="L222">                        Date date = isoFormat.parse(dateTimeStr);</span>
+
+                        // Format date using time zone
+<span class="fc" id="L225">                        SimpleDateFormat displayFormat = new SimpleDateFormat(&quot;MMMM d, yyyy h:mm a&quot;, Locale.getDefault());</span>
+<span class="fc" id="L226">                        displayFormat.setTimeZone(TimeZone.getTimeZone(timeZone));</span>
+<span class="fc" id="L227">                        String formattedDateTime = displayFormat.format(date);</span>
+
+                        // Bind data to UI elements (using Imperial units)
+<span class="fc" id="L230">                        textDate.setText(formattedDateTime);</span>
+<span class="fc" id="L231">                        textTemperature.setText(getString(R.string.temperature_format,</span>
+<span class="fc" id="L232">                                weatherData.getJSONObject(&quot;Temperature&quot;).getJSONObject(&quot;Imperial&quot;).getDouble(&quot;Value&quot;))</span>
+<span class="fc" id="L233">                                .replace(&quot;°C&quot;, &quot;°F&quot;));</span>
+<span class="fc" id="L234">                        textWeather.setText(weatherData.getString(&quot;WeatherText&quot;));</span>
+<span class="fc" id="L235">                        textHumidity.setText(getString(R.string.humidity_format,</span>
+<span class="fc" id="L236">                                weatherData.getInt(&quot;RelativeHumidity&quot;)));</span>
+<span class="fc" id="L237">                        textWind.setText(getString(R.string.wind_format,</span>
+<span class="fc" id="L238">                                weatherData.getJSONObject(&quot;Wind&quot;).getJSONObject(&quot;Speed&quot;).getJSONObject(&quot;Imperial&quot;).getDouble(&quot;Value&quot;))</span>
+<span class="fc" id="L239">                                .replace(&quot;km/h&quot;, &quot;mph&quot;));</span>
+
+                        // set weather icon, only if font is loaded
+<span class="pc bpc" id="L242" title="1 of 2 branches missed.">                        if (isFontLoaded) {</span>
+                            // Accuweather icon id maps to unicode weather icon
+<span class="fc" id="L244">                            int weatherIconId = weatherData.getInt(&quot;WeatherIcon&quot;);</span>
+<span class="fc" id="L245">                            Log.d(&quot;WeatherActivity&quot;, &quot;WeatherIcon ID: &quot; + weatherIconId);</span>
+<span class="fc" id="L246">                            String iconCode = getWeatherIcon(weatherIconId);</span>
+
+<span class="fc" id="L248">                            Log.d(&quot;WeatherActivity&quot;, &quot;Setting weather icon: &quot; + iconCode);</span>
+<span class="fc" id="L249">                            weatherIcon.setText(iconCode);</span>
+<span class="fc" id="L250">                        } else {</span>
+<span class="nc" id="L251">                            Log.w(&quot;WeatherActivity&quot;, &quot;Skipping weather icon due to font loading failure&quot;);</span>
+<span class="nc" id="L252">                            weatherIcon.setText(&quot;&quot;);</span>
+                        }
+<span class="nc" id="L254">                    } catch (Exception e) {</span>
+<span class="nc" id="L255">                        Log.e(&quot;WeatherActivity&quot;, &quot;Error parsing weather data&quot;, e);</span>
+<span class="nc" id="L256">                        Toast.makeText(this, &quot;Error parsing weather&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="fc" id="L257">                    }</span>
+<span class="fc" id="L258">                },</span>
+<span class="nc" id="L259">                error -&gt; handleAPIError(error, &quot;Weather&quot;));</span>
+
+<span class="fc" id="L261">        request.setTag(REQUEST_TAG);</span>
+<span class="fc" id="L262">        requestQueue.add(request);</span>
+<span class="fc" id="L263">    }</span>
+
+    // getter function for LastWeather data for Weather Activity Test
+    public JSONObject getLastWeatherData(){
+<span class="fc" id="L267">        return LastWeatherData;</span>
+    }
+
+    /*
+        Weather icons:
+            can't get icons from AccuWeather, so map descriptions to Unicode chars
+            https://developer.accuweather.com/weather-icons
+            https://erikflowers.github.io/weather-icons/
+    */
+    public String getWeatherIcon(int iconId) {
+<span class="pc bpc" id="L277" title="39 of 41 branches missed.">        switch (iconId) {</span>
+<span class="nc" id="L278">            case 1: return &quot;\uf00d&quot;; // Accuweather: Sunny Erickflowers: (wi-day-sunny)</span>
+<span class="nc" id="L279">            case 2: return &quot;\uf00c&quot;; // Mostly Sunny (wi-day-sunny-overcast)</span>
+<span class="nc" id="L280">            case 3: return &quot;\uf00b&quot;; // Partly Sunny (wi-day-cloudy)</span>
+<span class="nc" id="L281">            case 4: return &quot;\uf002&quot;; // Intermittent Clouds (wi-day-cloudy-high)</span>
+<span class="nc" id="L282">            case 5: return &quot;\uf003&quot;; // Hazy Sunshine (wi-day-haze)</span>
+<span class="nc" id="L283">            case 6: return &quot;\uf013&quot;; // Mostly Cloudy (wi-cloudy)</span>
+<span class="fc" id="L284">            case 7: return &quot;\uf013&quot;; // Cloudy (wi-cloudy)</span>
+<span class="nc" id="L285">            case 8: return &quot;\uf014&quot;; // Dreary (wi-cloudy-gusts)</span>
+<span class="nc" id="L286">            case 11: return &quot;\uf014&quot;; // Fog (wi-fog)</span>
+<span class="nc" id="L287">            case 12: return &quot;\uf01a&quot;; // Showers (wi-showers)</span>
+<span class="nc" id="L288">            case 13: return &quot;\uf017&quot;; // Mostly Cloudy w/ Showers (wi-day-showers)</span>
+<span class="nc" id="L289">            case 14: return &quot;\uf017&quot;; // Partly Sunny w/ Showers (wi-day-showers)</span>
+<span class="nc" id="L290">            case 15: return &quot;\uf01e&quot;; // T-Storms (wi-thunderstorm)</span>
+<span class="nc" id="L291">            case 16: return &quot;\uf01d&quot;; // Mostly Cloudy w/ T-Storms (wi-day-thunderstorm)</span>
+<span class="nc" id="L292">            case 17: return &quot;\uf01d&quot;; // Partly Sunny w/ T-Storms (wi-day-thunderstorm)</span>
+<span class="nc" id="L293">            case 18: return &quot;\uf019&quot;; // Rain (wi-rain)</span>
+<span class="nc" id="L294">            case 19: return &quot;\uf01b&quot;; // Flurries (wi-snow)</span>
+<span class="nc" id="L295">            case 20: return &quot;\uf01b&quot;; // Mostly Cloudy w/ Flurries (wi-day-snow)</span>
+<span class="nc" id="L296">            case 21: return &quot;\uf01b&quot;; // Partly Sunny w/ Flurries (wi-day-snow)</span>
+<span class="nc" id="L297">            case 22: return &quot;\uf01b&quot;; // Snow (wi-snow)</span>
+<span class="nc" id="L298">            case 23: return &quot;\uf01b&quot;; // Mostly Cloudy w/ Snow (wi-day-snow)</span>
+<span class="nc" id="L299">            case 24: return &quot;\uf076&quot;; // Ice (wi-snowflake-cold)</span>
+<span class="nc" id="L300">            case 25: return &quot;\uf015&quot;; // Sleet (wi-sleet)</span>
+<span class="nc" id="L301">            case 26: return &quot;\uf015&quot;; // Freezing Rain (wi-sleet)</span>
+<span class="nc" id="L302">            case 29: return &quot;\uf01c&quot;; // Rain and Snow (wi-rain-mix)</span>
+<span class="nc" id="L303">            case 30: return &quot;\uf021&quot;; // Hot (wi-hot)</span>
+<span class="nc" id="L304">            case 31: return &quot;\uf076&quot;; // Cold (wi-snowflake-cold)</span>
+<span class="nc" id="L305">            case 32: return &quot;\uf085&quot;; // Windy (wi-strong-wind)</span>
+<span class="nc" id="L306">            case 33: return &quot;\uf02e&quot;; // Clear (wi-night-clear)</span>
+<span class="nc" id="L307">            case 34: return &quot;\uf031&quot;; // Mostly Clear (wi-night-alt-partly-cloudy)</span>
+<span class="nc" id="L308">            case 35: return &quot;\uf031&quot;; // Partly Cloudy (wi-night-alt-partly-cloudy)</span>
+<span class="nc" id="L309">            case 36: return &quot;\uf086&quot;; // Intermittent Clouds (wi-night-alt-cloudy-high)</span>
+<span class="nc" id="L310">            case 37: return &quot;\uf04a&quot;; // Hazy Moonlight (wi-night-fog)</span>
+<span class="fc" id="L311">            case 38: return &quot;\uf013&quot;; // Mostly Cloudy (wi-cloudy)</span>
+<span class="nc" id="L312">            case 39: return &quot;\uf037&quot;; // Partly Cloudy w/ Showers (wi-night-alt-showers)</span>
+<span class="nc" id="L313">            case 40: return &quot;\uf037&quot;; // Mostly Cloudy w/ Showers (wi-night-alt-showers)</span>
+<span class="nc" id="L314">            case 41: return &quot;\uf039&quot;; // Partly Cloudy w/ T-Storms (wi-night-alt-thunderstorm)</span>
+<span class="nc" id="L315">            case 42: return &quot;\uf039&quot;; // Mostly Cloudy w/ T-Storms (wi-night-alt-thunderstorm)</span>
+<span class="nc" id="L316">            case 43: return &quot;\uf038&quot;; // Mostly Cloudy w/ Flurries (wi-night-alt-snow)</span>
+<span class="nc" id="L317">            case 44: return &quot;\uf038&quot;; // Mostly Cloudy w/ Snow (wi-night-alt-snow)</span>
+<span class="nc" id="L318">            default: return &quot;\uf07b&quot;; // Default (wi-na)</span>
+        }
+    }
+
+    // Cancel all pending request
+    @Override
+    protected void onDestroy() {
+<span class="fc" id="L325">        super.onDestroy();</span>
+<span class="pc bpc" id="L326" title="1 of 2 branches missed.">        if (requestQueue != null) {</span>
+<span class="fc" id="L327">            requestQueue.cancelAll(REQUEST_TAG);</span>
+        }
+<span class="fc" id="L329">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.7.202105040129</span></div></body></html>
