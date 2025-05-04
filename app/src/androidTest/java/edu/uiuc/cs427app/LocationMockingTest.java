@@ -27,15 +27,18 @@ public class LocationMockingTest {
     }
 
     @Test
-    public void testMockedLocationChanged() {
+    public void testMockedLocationChanged() throws InterruptedException{
 
         // launch MapActivity w/location1 data in single session
         Intent location1 = getIntentForCity("Chicago", 41.8781, -87.6298);
         try (ActivityScenario<MapActivity> scenario = ActivityScenario.launch(location1)) {
 
             // verify initial UI shows location1 data
+            Thread.sleep(2000);
             onView(withId(R.id.city_name)).check(matches(withText("City: Chicago")));
+            Thread.sleep(2000);
             onView(withId(R.id.latitude)).check(matches(withText("Latitude: 41.8781")));
+            Thread.sleep(2000);
             onView(withId(R.id.longitude)).check(matches(withText("Longitude: -87.6298")));
 
             // update Intent to location2
@@ -48,8 +51,11 @@ public class LocationMockingTest {
             scenario.recreate();
 
             // verify UI displays location2 data
+            Thread.sleep(2000);
             onView(withId(R.id.city_name)).check(matches(withText("City: Champaign")));
+            Thread.sleep(2000);
             onView(withId(R.id.latitude)).check(matches(withText("Latitude: 40.1164")));
+            Thread.sleep(2000);
             onView(withId(R.id.longitude)).check(matches(withText("Longitude: -88.2434")));
         }
     }

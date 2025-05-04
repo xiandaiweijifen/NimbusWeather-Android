@@ -83,7 +83,7 @@ public class WeatherActivityTest {
             isoFormat.setTimeZone(TimeZone.getTimeZone("UTC"));
             Date date = isoFormat.parse(dateTimeStr);
             SimpleDateFormat displayFormat = new SimpleDateFormat("MMMM d, yyyy h:mm a", Locale.getDefault());
-            displayFormat.setTimeZone(TimeZone.getDefault());
+            displayFormat.setTimeZone(TimeZone.getTimeZone("America/Chicago"));
             String expectedDateTime = displayFormat.format(date);
 
             // To extract the temp.
@@ -163,7 +163,6 @@ public class WeatherActivityTest {
             SimpleDateFormat displayFormat = new SimpleDateFormat("MMMM d, yyyy h:mm a", Locale.getDefault());
             displayFormat.setTimeZone(nyZone);
             Date date = isoFormat.parse(dateTimeStr);
-
             String expectedDateTime = displayFormat.format(date);
 
             // To extract the temp.
